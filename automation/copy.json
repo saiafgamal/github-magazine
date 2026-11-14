@@ -1742,5 +1742,93 @@
     "first_test": "Install the Node 20+ package in a disposable clone and index it. Ask for one symbol's callers, compare the result with rg, and allow write tools only after the search is accurate.",
     "language": "TypeScript",
     "source_issue": "2026-04-29"
+  },
+  "Donchitos/Claude-Code-Game-Studios": {
+    "name": "Claude-Code-Game-Studios",
+    "category": "Creative Systems",
+    "description": "A Claude Code project template that turns a game idea into a short brief and a first playable browser prototype, then supports iterating on it step by step.",
+    "first_test": "Open a copy in Claude Code and run /prototype with a one-line idea. Open the generated browser game from prototypes/, play it once, and read the brief it wrote.",
+    "language": "",
+    "source_issue": "2026-11-07"
+  },
+  "Renhuai123/ziwei-doushu": {
+    "name": "ziwei-doushu",
+    "category": "Open Source",
+    "description": "An open-source Zi Wei Dou Shu chart engine with the full charting algorithm, a pattern knowledge base, classical source texts, and a large published interpretation dataset.",
+    "first_test": "Clone the repo and run its CI test suite locally. Generate one chart for a known birth date and compare the output against an independent source before relying on it.",
+    "language": "",
+    "source_issue": "2026-11-07"
+  },
+  "milind-soni/OpenMausBot": {
+    "name": "OpenMausBot",
+    "category": "Agent Ops",
+    "description": "A local-first desktop chat app where each bot is a Claude or Codex agent with its own personality, model, connected apps, and approval step for actions.",
+    "first_test": "Install the desktop release on a test machine and create one bot with no connected apps. Give it a harmless task and confirm it asks for approval before acting.",
+    "language": "TypeScript",
+    "source_issue": "2026-11-07"
+  },
+  "D4Vinci/Scrapling": {
+    "name": "Scrapling",
+    "category": "Data & Research",
+    "description": "A Python web scraping framework with fetchers for modern sites, an adaptive element parser, and an MCP server so AI tools can extract page data.",
+    "first_test": "Run pip install scrapling and fetch one page you own or that allows scraping. Extract a single element with a selector and confirm the value matches the page.",
+    "language": "Python",
+    "source_issue": "2026-11-07"
+  },
+  "vercel-labs/agent-browser": {
+    "name": "agent-browser",
+    "category": "Agent Ops",
+    "description": "A native Rust command-line tool that lets an AI agent drive a browser: it snapshots a page as text with element refs, then acts on those refs.",
+    "first_test": "Run npx agent-browser open example.com, then snapshot -i and click one ref. Run get url to check the result, then close the browser.",
+    "language": "Rust",
+    "source_issue": "2026-11-07"
+  },
+  "meta/astryx": {
+    "name": "astryx",
+    "category": "Creative Systems",
+    "description": "A React 19 and StyleX design system with reusable packages, customizable tokens, and conventions intended to be understandable by coding agents.",
+    "first_test": "Install the packages and rebuild one button from the examples. Check token values, generated CSS, and keyboard states before using it as a product design system.",
+    "language": "TypeScript",
+    "source_issue": "2026-11-14"
+  },
+  "sherlock-project/sherlock": {
+    "name": "sherlock",
+    "category": "Security",
+    "description": "A command-line tool that checks whether a username exists across 400+ social networks and saves the accounts it finds to a text file.",
+    "first_test": "Install it with pipx and search for a username you own. Compare the reported accounts with the ones you know exist, and treat unmatched hits as unverified.",
+    "language": "Python",
+    "source_issue": "2026-11-14"
+  },
+  "google/elephant-goldfish-model": {
+    "name": "elephant-goldfish-model",
+    "category": "Agent Ops",
+    "description": "An open-source plugin for AI assistants where an agent drafts a specification with project context and separate reviewers critique it without the earlier conversation.",
+    "first_test": "Install the plugin for your agent and run the quickstart design on a small disposable feature. Check whether the reviewers raise assumptions you had not stated.",
+    "language": "",
+    "source_issue": "2026-11-14"
+  },
+  "google-deepmind/mujoco": {
+    "name": "mujoco",
+    "category": "Data & Research",
+    "description": "A general-purpose physics engine from Google DeepMind for fast, accurate simulation of articulated bodies with contact, used in robotics, biomechanics, and machine learning research.",
+    "first_test": "Run pip install mujoco and load a small XML model from the documentation. Step the simulation for a few hundred steps and check that the printed state is sensible.",
+    "language": "C++",
+    "source_issue": "2026-11-14"
+  },
+  "backnotprop/plannotator": {
+    "name": "plannotator",
+    "category": "Agent Ops",
+    "description": "A tool for annotating agent plans, specs, and markdown or HTML artifacts, reviewing diffs and pull requests, and sending the feedback back to coding agents.",
+    "first_test": "Install it for the agent you use and open one plan from a throwaway task. Add one annotation and confirm the agent receives it before it continues.",
+    "language": "TypeScript",
+    "source_issue": "2026-11-14"
+  },
+  "anthropics/claude-quickstarts": {
+    "name": "claude-quickstarts",
+    "category": "Code Intelligence",
+    "description": "A collection of starter projects for building with the Claude API, including a customer support agent, a financial data analyst, and computer-use demos.",
+    "first_test": "Pick the smallest quickstart, run it with a test API key, and send one prompt. Check the response and token usage before extending it.",
+    "language": "",
+    "source_issue": "2026-11-14"
   }
 }

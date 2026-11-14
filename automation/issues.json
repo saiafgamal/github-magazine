@@ -1,5 +1,11 @@
 {
   "2026-10-31": {
     "topic": "Design skills, SEO audits, agent methods"
+  },
+  "2026-11-07": {
+    "topic": "Persistent agent memory, browser automation, game prototyping"
+  },
+  "2026-11-14": {
+    "topic": "Design systems, review loops, simulation and scraping"
   }
 }
