@@ -23,7 +23,7 @@ Publishes only to `saiafgamal/github-magazine` on `main`, at the repository root
 2. Run `python3 automation/magazine.py preflight DATE` for each date.
    - `ready`: go to step 3.
    - `needs_copy`: for each repo in `missing_copy`, read its README on GitHub and add a `copy.json` entry. The entry needs a short factual `description` (what it is and does, with no hype or trend commentary), a bounded `first_test` (one small, disposable, verifiable step), and a `category`. Reuse an existing category: Agent Ops, Open Source, Creative Systems, Infrastructure, Security, Data & Research, Productivity, Business Tools, Code Intelligence. Also add a short `topic` for DATE to `issues.json` (three themes, like "Design skills, SEO audits, agent methods"). Then re-run preflight.
-   - `blocked`: the archive is missing or malformed, or it has fewer than 12 weekly repos. Do **not** fabricate data or skip repos. Report the exact error and leave that date for the next run.
+   - `blocked`: the archive is missing or malformed, or it has fewer than 5 weekly repos. Issues with 5-12 repos are fine (Saiaf confirmed 2026-11-14), and repos repeated from earlier issues are fine. If the GitHub API returns 403/429/5xx on the canonical-name lookup, the script falls back to the archive name. Do **not** fabricate data or skip repos. Report the exact error and leave that date for the next run.
 3. `python3 automation/magazine.py build DATE` writes `DATE/index.html`, validates it (14 pages, 12 distinct repo links, SnailDev attribution, no visible NaN/undefined/null/None) and updates the root `index.html`. It refuses to overwrite an existing issue. Use `--force` only when Saiaf explicitly asks.
 4. Commit only `DATE/index.html`, `index.html`, and any `automation/copy.json` or `automation/issues.json` changes. Use the message `Publish GitHub magazine DATE`. Push to `main`.
 5. Poll `gh api repos/saiafgamal/github-magazine/pages/builds/latest` until the status is no longer `queued` or `building`. If `gh` is unavailable, check the URLs below for HTTP 200 for up to 10 minutes.
@@ -35,7 +35,7 @@ Report: the issue date(s), written or skipped, the commit SHA, both URLs, and an
 
 - Publish anywhere else, push to any other repository, or send messages.
 - Edit published issue pages, or change their fonts or design, without an explicit request.
-- Weaken the 12-repo gate or the copy gate.
+- Weaken the copy gate (every repo needs reviewed copy).
 
 ## History
 

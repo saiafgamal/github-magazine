@@ -34,7 +34,9 @@ COPY_FILE = AUTO / "copy.json"
 ISSUES_FILE = AUTO / "issues.json"
 ARCHIVE_URL = "https://raw.githubusercontent.com/SnailDev/github-hot-hub/main/archives/{date}.md"
 WEEKLY_HEADING = "## 近一周热门仓库"
-REPO_COUNT = 12
+REPO_COUNT = 12  # maximum per issue
+MIN_REPOS = 5  # fewer is fine when the source week is short; below this is treated as a broken archive
+NUMBER_WORDS = {5:"Five",6:"Six",7:"Seven",8:"Eight",9:"Nine",10:"Ten",11:"Eleven",12:"Twelve"}
 FIRST_TRACKED_SATURDAY = dt.date(2026, 5, 16)
 TZ = ZoneInfo("Europe/Istanbul")
 DATE_DIR = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -86,6 +88,10 @@ def canonical(full_name: str) -> dict:
     try:
         data = json.loads(fetch(f"https://api.github.com/repos/{full_name}", "application/vnd.github+json"))
     except urllib.error.HTTPError as exc:
+        if exc.code in (403, 429) or exc.code >= 500:
+            # API rate-limited/unavailable: fall back to the archive's own name
+            # (repos with existing reviewed copy are already canonical).
+            return {"full_name": full_name, "name": full_name.split("/")[-1], "language": ""}
         raise GateError(f"{full_name}: GitHub API HTTP {exc.code}") from exc
     if not data.get("full_name") or not data.get("name"):
         raise GateError(f"{full_name}: GitHub API returned no canonical name")
@@ -103,8 +109,8 @@ def collect(date: str) -> tuple[list[dict], list[str]]:
     except urllib.error.HTTPError as exc:
         raise GateError(f"archive {date}.md: HTTP {exc.code}") from exc
     parsed = parse_weekly(markdown)
-    if len(parsed) < REPO_COUNT:
-        raise GateError(f"weekly section had only {len(parsed)} parsed repos (need {REPO_COUNT})")
+    if len(parsed) < MIN_REPOS:
+        raise GateError(f"weekly section had only {len(parsed)} parsed repos (need at least {MIN_REPOS})")
     copy = load_json(COPY_FILE)
     lowered = {k.lower(): k for k in copy}
     repos, missing = [], []
@@ -153,7 +159,7 @@ def render(date: str, repos: list[dict], generator: str) -> str:
     <h1 class="cover-title">GitHub Repo Briefing</h1>
   </div>
   <div>
-    <div class="cover-subtitle">Twelve weekly trending repositories, summarized by what they do and how to test them</div>
+    <div class="cover-subtitle">{NUMBER_WORDS.get(len(repos), str(len(repos)))} weekly trending repositories, summarized by what they do and how to test them</div>
     <div class="cover-date">{long_date(date)}</div>
     <div class="cover-issue">Issue {number:02d}</div>
   </div>
@@ -218,12 +224,16 @@ class _Text(HTMLParser):
             self.parts.append(data)
 
 
-def validate(path: Path, expect_repos: int = REPO_COUNT) -> list[str]:
+def validate(path: Path, expect_repos: int | None = None) -> list[str]:
     text = path.read_text(encoding="utf-8")
     p = _Text()
     p.feed(text)
     visible = " ".join(p.parts)
     errors = []
+    if expect_repos is None:
+        expect_repos = max(p.pages - 2, 0)
+        if not MIN_REPOS <= expect_repos <= REPO_COUNT:
+            errors.append(f"unexpected repo page count {expect_repos}")
     if p.pages != expect_repos + 2:
         errors.append(f"expected {expect_repos + 2} pages, found {p.pages}")
     if len(set(p.links)) != expect_repos:
