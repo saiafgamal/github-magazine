@@ -1,0 +1,98 @@
+[
+  {
+    "full_name": "erkamyaman/rust-anything",
+    "name": "rust-anything",
+    "stars": "11,094",
+    "created": "2026-11-16",
+    "language": "Rust",
+    "html_description": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin and PowerShell."
+  },
+  {
+    "full_name": "EL4CTEO/fast-anything",
+    "name": "fast-anything",
+    "stars": "4,667",
+    "created": "2026-11-21",
+    "language": "Rust",
+    "html_description": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R."
+  },
+  {
+    "full_name": "AFK-surf/xnulinux",
+    "name": "xnulinux",
+    "stars": "4,553",
+    "created": "2026-11-20",
+    "language": "C",
+    "html_description": "XNU as a loadable kernel module inside Linux (macOS personality for arm64 Linux)"
+  },
+  {
+    "full_name": "RMvdesi/obsidian-prism",
+    "name": "obsidian-prism",
+    "stars": "3,175",
+    "created": "2026-11-17",
+    "language": "JavaScript",
+    "html_description": "Optical UI, damped-spring choreography, 512K shallow-water vial, pixel mascots & dual-mode thought suite for Antigravity (GPL-3.0)"
+  },
+  {
+    "full_name": "iamajmeena/neonclipping",
+    "name": "neonclipping",
+    "stars": "3,013",
+    "created": "2026-11-19",
+    "language": "Python",
+    "html_description": "Paste a link, get captioned 9:16 clips in ~2 min. Free, local, open-source clipping engine (audio-first, YouTube captions, local LLM)."
+  },
+  {
+    "full_name": "sybil-solutions/inference-optimisation-skill",
+    "name": "inference-optimisation-skill",
+    "stars": "2,915",
+    "created": "2026-11-16",
+    "language": "Python",
+    "html_description": "Agent skill for hill-climbing local LLM serving speed (decode, speculative decoding, prefill, KV, startup, TTFT) on any hardware and quantization"
+  },
+  {
+    "full_name": "pierridotite/mobile-agent-testers",
+    "name": "mobile-agent-testers",
+    "stars": "2,691",
+    "created": "2026-11-16",
+    "language": "Python",
+    "html_description": "20 AI testers on 20 different phones, in parallel, on GitHub's free runners: Claude Code agents on iOS Simulators and Android emulators that find broken flows, translation, layout and accessibility bugs"
+  },
+  {
+    "full_name": "INK-Q/agy-fast",
+    "name": "agy-fast",
+    "stars": "2,387",
+    "created": "2026-11-19",
+    "language": "TypeScript",
+    "html_description": "Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cuts LLM turns (-34%), token quota (-31%), and upload traffic (-40%) without affecting native UI or diffs."
+  },
+  {
+    "full_name": "WhiteBr1ck/agy-powertools",
+    "name": "agy-powertools",
+    "stars": "2,352",
+    "created": "2026-11-16",
+    "language": "JavaScript",
+    "html_description": "Antigravity 2.0 原生界面增强插件：界面汉化、类 Codex 紧凑排版与阶段汇报、上下文与缓存监控、会话分支及本地用量面板"
+  },
+  {
+    "full_name": "joshpuckett/allo",
+    "name": "allo",
+    "stars": "1,677",
+    "created": "2026-11-15",
+    "language": "Python",
+    "html_description": "Allo is your friendly neighborhood typeface, free and open source"
+  },
+  {
+    "full_name": "leanprover-community/riemann-hypothesis",
+    "name": "riemann-hypothesis",
+    "stars": "1,558",
+    "created": "2026-11-20",
+    "language": "Lean",
+    "html_description": "Lean formalization of the Riemann Hypothesis (Alpöge, 2026-11-20) being cleaned up by members of the Lean community."
+  },
+  {
+    "full_name": "siliconjungle/shapeshift-labs-ink-studio",
+    "name": "shapeshift-labs-ink-studio",
+    "stars": "1,387",
+    "created": "2026-11-16",
+    "language": "JavaScript",
+    "html_description": "Sculpting, animation and simulation toolkit for pixel-art Gaussian splats"
+  }
+]

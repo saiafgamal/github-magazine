@@ -7,5 +7,11 @@
   },
   "2026-11-14": {
     "topic": "Design systems, review loops, simulation and scraping"
+  },
+  "2026-11-21": {
+    "topic": "Agent-driven Rust ports, agent skills, new typefaces and tools"
+  },
+  "2026-11-28": {
+    "topic": "Local game studios, assembly-level LLMs, haptic sound"
   }
 }

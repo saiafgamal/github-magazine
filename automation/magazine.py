@@ -8,8 +8,9 @@ Standard library only. Run from the repository root:
     python3 automation/magazine.py build 2026-10-31
     python3 automation/magazine.py validate 2026-10-31
 
-Source: SnailDev/github-hot-hub weekly archive, section "近一周热门仓库".
-Hard gates: 12 repositories from the source, a reviewed copy entry for
+Source: the GitHub search API via the `gh` CLI: repositories created in the 7 days
+ending on the issue date, ranked by stars (a snapshot is saved in automation/data/).
+Hard gates: up to 12 repositories from the source, a reviewed copy entry for
 every one of them, canonical GitHub names, no fabricated data, and no
 overwrite of a published issue without --force.
 """
@@ -21,6 +22,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.request
@@ -32,8 +34,8 @@ ROOT = Path(__file__).resolve().parent.parent
 AUTO = ROOT / "automation"
 COPY_FILE = AUTO / "copy.json"
 ISSUES_FILE = AUTO / "issues.json"
-ARCHIVE_URL = "https://raw.githubusercontent.com/SnailDev/github-hot-hub/main/archives/{date}.md"
-WEEKLY_HEADING = "## 近一周热门仓库"
+DATA_DIR = AUTO / "data"
+EXCLUDE_FILE = AUTO / "exclusions.json"  # {"owner/repo": "reason"}: repos reviewed and deliberately left out
 REPO_COUNT = 12  # maximum per issue
 MIN_REPOS = 5  # fewer is fine when the source week is short; below this is treated as a broken archive
 NUMBER_WORDS = {5:"Five",6:"Six",7:"Seven",8:"Eight",9:"Nine",10:"Ten",11:"Eleven",12:"Twelve"}
@@ -61,41 +63,43 @@ def fetch(url: str, accept: str | None = None) -> str:
         return resp.read().decode("utf-8")
 
 
-def parse_weekly(markdown: str) -> list[dict]:
-    if WEEKLY_HEADING not in markdown:
-        raise GateError(f"archive has no '{WEEKLY_HEADING}' section")
-    section = markdown.split(WEEKLY_HEADING, 1)[1]
-    section = re.split(r"^## ", section, maxsplit=1, flags=re.M)[0]
-    entry = re.compile(
-        r"^1\. \[(?P<owner>[^\]/]+?) / (?P<repo>[^\]]+?)\]\((?P<url>https://github\.com/[^)]+)\)\s*\n"
-        r"\s+- (?P<desc>.*?)\n"
-        r"\s+- language: \*\*(?P<lang>.*?)\*\*.*?stars: \*\*(?P<stars>[\d,]+)\*\*.*?`(?P<gain>[\d,]+) stars this week`",
-        re.M,
-    )
+def gh_search(date: str) -> list[dict]:
+    """Repositories created in the 7 days ending on `date`, most-starred first (GitHub search via gh)."""
+    end = dt.date.fromisoformat(date)
+    start = end - dt.timedelta(days=6)
+    cmd = ["gh", "api", "-X", "GET", "search/repositories",
+           "-f", f"q=created:{start.isoformat()}..{end.isoformat()}",
+           "-f", "sort=stars", "-f", "order=desc", "-f", "per_page=30"]
+    try:
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise GateError(f"gh search failed: {exc}") from exc
+    if out.returncode != 0:
+        raise GateError(f"gh search failed: {out.stderr.strip()[:300]}")
+    items = json.loads(out.stdout).get("items", [])
     repos = []
-    for m in entry.finditer(section):
+    for it in items:
+        if it.get("archived") or it.get("disabled") or it.get("fork"):
+            continue
         repos.append({
-            "archive_full_name": f"{m['owner'].strip()}/{m['repo'].strip()}",
-            "stars": m["stars"],
-            "gain": m["gain"],
-            "language": m["lang"].strip(),
+            "full_name": it["full_name"], "name": it["name"],
+            "stars": f"{it['stargazers_count']:,}",
+            "created": it["created_at"][:10],
+            "language": it.get("language") or "",
+            "html_description": it.get("description") or "",
         })
     return repos
 
 
-def canonical(full_name: str) -> dict:
-    """Canonical GitHub metadata; follows renames. Raises GateError if unusable."""
-    try:
-        data = json.loads(fetch(f"https://api.github.com/repos/{full_name}", "application/vnd.github+json"))
-    except urllib.error.HTTPError as exc:
-        if exc.code in (403, 429) or exc.code >= 500:
-            # API rate-limited/unavailable: fall back to the archive's own name
-            # (repos with existing reviewed copy are already canonical).
-            return {"full_name": full_name, "name": full_name.split("/")[-1], "language": ""}
-        raise GateError(f"{full_name}: GitHub API HTTP {exc.code}") from exc
-    if not data.get("full_name") or not data.get("name"):
-        raise GateError(f"{full_name}: GitHub API returned no canonical name")
-    return {"full_name": data["full_name"], "name": data["name"], "language": data.get("language") or ""}
+def snapshot(date: str) -> list[dict]:
+    path = DATA_DIR / f"{date}.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    excluded = {k.lower() for k in load_json(EXCLUDE_FILE)}
+    repos = [r for r in gh_search(date) if r["full_name"].lower() not in excluded][:REPO_COUNT]
+    DATA_DIR.mkdir(exist_ok=True)
+    path.write_text(json.dumps(repos, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return repos
 
 
 def load_json(path: Path) -> dict:
@@ -103,28 +107,21 @@ def load_json(path: Path) -> dict:
 
 
 def collect(date: str) -> tuple[list[dict], list[str]]:
-    """Return the issue's 12 repos merged with copy, plus a list of gate problems."""
-    try:
-        markdown = fetch(ARCHIVE_URL.format(date=date))
-    except urllib.error.HTTPError as exc:
-        raise GateError(f"archive {date}.md: HTTP {exc.code}") from exc
-    parsed = parse_weekly(markdown)
+    """Return the issue's repos merged with reviewed copy, plus repos still missing copy."""
+    parsed = snapshot(date)
     if len(parsed) < MIN_REPOS:
-        raise GateError(f"weekly section had only {len(parsed)} parsed repos (need at least {MIN_REPOS})")
+        raise GateError(f"GitHub search found only {len(parsed)} repos for the week (need at least {MIN_REPOS})")
     copy = load_json(COPY_FILE)
     lowered = {k.lower(): k for k in copy}
     repos, missing = [], []
-    for item in parsed[:REPO_COUNT]:
-        meta = canonical(item["archive_full_name"])
-        key = lowered.get(meta["full_name"].lower())
+    for item in parsed:
+        key = lowered.get(item["full_name"].lower())
         entry = copy.get(key) if key else None
         if not entry or not all(entry.get(f) for f in ("category", "description", "first_test")):
-            missing.append(meta["full_name"])
+            missing.append(item["full_name"])
             continue
-        lang = item["language"]
-        if lang.lower() in NO_LANGUAGE:
-            lang = meta["language"] or "No primary language"
-        repos.append({**item, **meta, **{k: entry[k] for k in ("category", "description", "first_test")}, "language": lang})
+        lang = item["language"] or "No primary language"
+        repos.append({**item, **{k: entry[k] for k in ("category", "description", "first_test")}, "language": lang})
     return repos, missing
 
 
@@ -159,7 +156,7 @@ def render(date: str, repos: list[dict], generator: str) -> str:
     <h1 class="cover-title">GitHub Repo Briefing</h1>
   </div>
   <div>
-    <div class="cover-subtitle">{NUMBER_WORDS.get(len(repos), str(len(repos)))} weekly trending repositories, summarized by what they do and how to test them</div>
+    <div class="cover-subtitle">{NUMBER_WORDS.get(len(repos), str(len(repos)))} new repositories of the week, summarized by what they do and how to test them</div>
     <div class="cover-date">{long_date(date)}</div>
     <div class="cover-issue">Issue {number:02d}</div>
   </div>
@@ -178,7 +175,7 @@ def render(date: str, repos: list[dict], generator: str) -> str:
   <div class="repo-right">
     <div class="star-count">{e(r['stars'])}</div>
     <div class="repo-meta">Stars total / {e(r['language'])}</div>
-    <div class="weekly-gain">{e(r['gain'])} stars this week</div>
+    <div class="weekly-gain">Created {e(short_date(r['created']))}</div>
     <div class="callout">
       <p class="callout-title">A first test</p>
       <p class="callout-text">{e(r['first_test'])}</p>
@@ -189,7 +186,7 @@ def render(date: str, repos: list[dict], generator: str) -> str:
 <section class="page back">
   <div class="cover-kicker">End of Issue</div>
   <div class="back-title">Check the links. Test one repo.</div>
-  <div class="back-meta">GitHub Trending Weekly / Issue {number:02d}<br>Generated by {e(generator)} from SnailDev github-hot-hub weekly archive: {ARCHIVE_URL.format(date=date)}</div>
+  <div class="back-meta">GitHub Trending Weekly / Issue {number:02d}<br>Generated by {e(generator)} from the GitHub search API: repositories created in the week ending {long_date(date)}, ranked by stars at publication</div>
 </section>
 """
     tail = (AUTO / "template_tail.html").read_text(encoding="utf-8")
@@ -238,8 +235,8 @@ def validate(path: Path, expect_repos: int | None = None) -> list[str]:
         errors.append(f"expected {expect_repos + 2} pages, found {p.pages}")
     if len(set(p.links)) != expect_repos:
         errors.append(f"expected {expect_repos} distinct GitHub repo links, found {len(set(p.links))}")
-    if "SnailDev github-hot-hub" not in visible:
-        errors.append("missing SnailDev attribution")
+    if "GitHub search API" not in visible:
+        errors.append("missing source attribution")
     bad = sorted(set(FORBIDDEN_VISIBLE.findall(visible)))
     if bad:
         errors.append(f"visible forbidden tokens: {bad}")

@@ -1830,5 +1830,124 @@
     "first_test": "Pick the smallest quickstart, run it with a test API key, and send one prompt. Check the response and token usage before extending it.",
     "language": "",
     "source_issue": "2026-11-14"
+  },
+  "erkamyaman/rust-anything": {
+    "name": "rust-anything",
+    "category": "Code Intelligence",
+    "description": "A command-line tool and agent integration that migrates a codebase to Rust in steps, recording the original program's behavior and checking each ported piece against it. Supports many source languages.",
+    "first_test": "Install it in a disposable container, run its doctor command, then record and port one small function from a toy project. Confirm the gate passes before touching real code.",
+    "source_issue": "2026-11-21"
+  },
+  "EL4CTEO/fast-anything": {
+    "name": "fast-anything",
+    "category": "Code Intelligence",
+    "description": "A tool that profiles an application, ranks its slowest functions, has a coding agent port only those to Rust, and replays recorded calls to confirm identical results. Each swap is reversible.",
+    "first_test": "Run the scan command against a small sample app in a scratch directory. Review the ranked function list, then port one function and run verify before enabling it.",
+    "source_issue": "2026-11-21"
+  },
+  "AFK-surf/xnulinux": {
+    "name": "xnulinux",
+    "category": "Infrastructure",
+    "description": "A research project that builds Apple's open-source XNU kernel as a loadable module inside an arm64 Linux kernel, so macOS userspace and Linux processes run side by side.",
+    "first_test": "Read the build requirements first. Try it only in a disposable arm64 virtual machine, build the modules, and check that the kernel module loads without touching a real system.",
+    "source_issue": "2026-11-21"
+  },
+  "RMvdesi/obsidian-prism": {
+    "name": "obsidian-prism",
+    "category": "Creative Systems",
+    "description": "An unofficial interface theme for Google Antigravity with four color schemes, a context-usage indicator, a reasoning-level slider and optional wallpapers. It is independent and not affiliated with Google.",
+    "first_test": "Read the install notes and changelog, then install it on a throwaway profile. Switch between two color schemes and confirm uninstalling restores the original interface.",
+    "source_issue": "2026-11-21"
+  },
+  "iamajmeena/neonclipping": {
+    "name": "neonclipping",
+    "category": "Creative Systems",
+    "description": "A local tool that turns long YouTube, Twitch or Kick videos, or your own MP4, into captioned vertical clips with titles. It runs on your machine without an account or upload.",
+    "first_test": "Run it on one short public video or a small MP4 you own. Check the clips, captions and titles it produces, and confirm nothing needs an account.",
+    "source_issue": "2026-11-21"
+  },
+  "sybil-solutions/inference-optimisation-skill": {
+    "name": "inference-optimisation-skill",
+    "category": "Agent Ops",
+    "description": "An agent skill with a measurement-first workflow for speeding up local LLM serving: decode, speculative decoding, prefill, KV cache and startup time, checked with long-context stability tests.",
+    "first_test": "Load the skill in an agent session on a small local model. Record a baseline speed, change one setting, and compare against the baseline before keeping anything.",
+    "source_issue": "2026-11-21"
+  },
+  "pierridotite/mobile-agent-testers": {
+    "name": "mobile-agent-testers",
+    "category": "Agent Ops",
+    "description": "A GitHub Actions setup that runs Claude Code agents as testers on iOS Simulators and Android emulators, each playing a different device persona to find broken flows, layout and accessibility problems.",
+    "first_test": "Fork it and run the workflow on a small public demo app with two personas only. Read the generated report and compare one finding against the app by hand.",
+    "source_issue": "2026-11-21"
+  },
+  "INK-Q/agy-fast": {
+    "name": "agy-fast",
+    "category": "Agent Ops",
+    "description": "A local MCP plugin for Google Antigravity that batches searches, symbol outlines, multi-file edits and build checks into fewer tool calls, aiming to cut turns, token quota and upload traffic.",
+    "first_test": "Install it in a test workspace and run one task with and without the plugin. Compare turn counts yourself before trusting the README's benchmark figures.",
+    "source_issue": "2026-11-21"
+  },
+  "WhiteBr1ck/agy-powertools": {
+    "name": "agy-powertools",
+    "category": "Productivity",
+    "description": "An add-on for Antigravity 2.0 that shows context and cache use, generation speed and quota, adds usage statistics, session branching and a compact layout. It reads local session records.",
+    "first_test": "Check the install and uninstall notes first, then try it on a spare profile. Confirm the usage panel matches one session you know and that removal is clean.",
+    "source_issue": "2026-11-21"
+  },
+  "joshpuckett/allo": {
+    "name": "allo",
+    "category": "Creative Systems",
+    "description": "A free, open-source variable typeface for screens, with adjustable weight and roundness, automatic optical sizing, tabular figures, alternates and a true oblique in every weight.",
+    "first_test": "Download the latest release, install the variable font on a test machine or load the WOFF2 in a blank page, and compare two roundness values on sample text.",
+    "source_issue": "2026-11-21"
+  },
+  "leanprover-community/riemann-hypothesis": {
+    "name": "riemann-hypothesis",
+    "category": "Data & Research",
+    "description": "A community effort to clean up and maintain a Lean formalization of the 2026 proofs of the Riemann Hypothesis and of the generalized hypothesis for Dirichlet L-functions.",
+    "first_test": "Read the contribution notes, then clone it and run the build on a machine with enough memory, or only read one module. Do not claim results beyond what the build prints.",
+    "source_issue": "2026-11-21"
+  },
+  "siliconjungle/shapeshift-labs-ink-studio": {
+    "name": "shapeshift-labs-ink-studio",
+    "category": "Creative Systems",
+    "description": "A JavaScript toolkit for sculpting signed-distance solids, baking them into pixel-art Gaussian splats and animating them, with a command-line tool, Node library and browser renderer.",
+    "first_test": "Install it in an empty Node project and follow the first-scene example to render one image. Confirm the output file opens and re-run it to see identical results.",
+    "source_issue": "2026-11-21"
+  },
+  "nexu-io/opengame": {
+    "name": "opengame",
+    "category": "Creative Systems",
+    "description": "An open-source game studio that connects local coding agents to templates, tools and checks for building, remixing and testing playable web games, with 25 included templates.",
+    "first_test": "Clone it in a scratch directory, build and start the studio locally, and open one bundled template that works offline. Check the source before connecting any agent or keys.",
+    "source_issue": "2026-11-28"
+  },
+  "alesha-pro/llm.asm": {
+    "name": "llm.asm",
+    "category": "Open Source",
+    "description": "Three projects written in x86-64 assembly with no libraries: a Qwen3-0.6B inference program, a small bootable OS, and a mini-GPT trainer with a terminal interface.",
+    "first_test": "Assemble the inference project in a Linux virtual machine and run one short prompt. Compare the output and speed against a reference run, treating the README figures as unverified.",
+    "source_issue": "2026-11-28"
+  },
+  "os6/nospeaker": {
+    "name": "nospeaker",
+    "category": "Creative Systems",
+    "description": "A macOS program that drives a MacBook trackpad's haptic motor fast enough to produce audible sound, so the trackpad speaks and plays music with the speakers muted.",
+    "first_test": "Read the play script first, then build from source with the Command Line Tools instead of piping a download to a shell. Run it on a table at low system volume.",
+    "source_issue": "2026-11-28"
+  },
+  "Avaneesh-Inamdar/Stream-Tube-Desktop": {
+    "name": "Stream-Tube-Desktop",
+    "category": "Open Source",
+    "description": "An early-alpha native YouTube client for Windows and Linux written in Rust. It adds SponsorBlock, DeArrow and Return YouTube Dislike and uses no browser.",
+    "first_test": "Download a release in a virtual machine or on a spare account and verify its SHA-256 checksum against the release notes. Play one public video and check the settings.",
+    "source_issue": "2026-11-28"
+  },
+  "deterministic-machines/deslop-please": {
+    "name": "deslop-please",
+    "category": "Code Intelligence",
+    "description": "A Rust command-line linter, based on A Philosophy of Software Design, that flags shallow modules, leaked fields, module cycles and tangles in a codebase using rust-analyzer.",
+    "first_test": "Install it with cargo and run it on a small Rust project in a scratch checkout. Fix one reported item by hand and re-run to confirm the count drops.",
+    "source_issue": "2026-11-28"
   }
 }

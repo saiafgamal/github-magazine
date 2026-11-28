@@ -1,0 +1,42 @@
+[
+  {
+    "full_name": "nexu-io/opengame",
+    "name": "opengame",
+    "stars": "2,883",
+    "created": "2026-11-25",
+    "language": "TypeScript",
+    "html_description": "The Super Game Agent — the Unity & Unreal for AI agents, with 100+ viral games to remix. Turn 20+ coding agents (Claude Code, Codex, DeepSeek, etc.) into a full-stack AI game studio. Build and publish 3D & mini-games to WeChat, Douyin, TikTok, Telegram, itch.io, and more."
+  },
+  {
+    "full_name": "alesha-pro/llm.asm",
+    "name": "llm.asm",
+    "stars": "2,770",
+    "created": "2026-11-25",
+    "language": "Assembly",
+    "html_description": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly. Zero C, zero libc, zero dependencies."
+  },
+  {
+    "full_name": "os6/nospeaker",
+    "name": "nospeaker",
+    "stars": "2,014",
+    "created": "2026-11-22",
+    "language": "Swift",
+    "html_description": "make your macbook's trackpad talk using its haptic motor"
+  },
+  {
+    "full_name": "Avaneesh-Inamdar/Stream-Tube-Desktop",
+    "name": "Stream-Tube-Desktop",
+    "stars": "1,785",
+    "created": "2026-11-22",
+    "language": "Rust",
+    "html_description": "Native YouTube client for Windows in Rust, with SponsorBlock, DeArrow and Return YouTube Dislike built in"
+  },
+  {
+    "full_name": "deterministic-machines/deslop-please",
+    "name": "deslop-please",
+    "stars": "1,446",
+    "created": "2026-11-22",
+    "language": "Rust",
+    "html_description": "Bring (back) sanity to your code"
+  }
+]
