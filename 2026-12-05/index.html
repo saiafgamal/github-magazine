@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub Trending Weekly - December 5, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@160..700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0d0d0d;color:#f4f1eb}body{font-family:'Readex Pro',sans-serif}a{color:inherit;text-decoration-color:currentColor;text-underline-offset:.18em}.magazine{display:flex;width:1400vw;height:100vh;transition:transform .6s cubic-bezier(.76,0,.24,1)}.page{position:relative;width:100vw;height:100vh;flex:0 0 100vw;padding:7vh 7vw 10vh;overflow:hidden}.cover,.back{display:flex;flex-direction:column;justify-content:space-between;background:#0d0d0d;color:#f4f1eb}.cover-kicker,.cover-date,.cover-issue,.back-meta,.category,.repo-meta,.weekly-gain,.callout-title{font-family:'Readex Pro',sans-serif;text-transform:uppercase;letter-spacing:.14em}.cover-kicker{font-size:max(12px,1vw);opacity:.55}.cover-title{font-family:'Readex Pro',sans-serif;font-size:max(48px,8.5vw);font-weight:900;line-height:.9;max-width:11ch}.cover-subtitle{font-size:max(20px,2.2vw);line-height:1.2;max-width:28ch;opacity:.82}.cover-date{font-size:max(13px,1.1vw);opacity:.5}.cover-issue{font-size:max(12px,.9vw);opacity:.45;margin-top:2vh}.repo-page{display:grid;grid-template-columns:55fr 45fr;gap:5vw;align-items:center}.repo-page.light{background:#f4f1eb;color:#111}.repo-page.dark{background:#111;color:#f4f1eb}.repo-left,.repo-right{position:relative;z-index:1}.rank{position:absolute;z-index:-1;top:-15vh;left:-4vw;font-family:'Readex Pro',sans-serif;font-size:33vw;font-weight:900;line-height:1;opacity:.07}.category{font-size:max(12px,1vw);font-weight:600;opacity:.58;margin-bottom:3vh}.repo-headline{font-family:'Readex Pro',sans-serif;font-size:max(34px,5.2vw);font-weight:900;line-height:1.02;margin:0 0 3vh;letter-spacing:0}.repo-path{font-family:'Readex Pro',sans-serif;font-size:max(14px,1.12vw);margin:0 0 3vh;overflow-wrap:anywhere}.repo-description{font-size:max(18px,1.5vw);line-height:1.34;max-width:48ch;margin:0;opacity:.86}.star-count{font-family:'Readex Pro',sans-serif;font-size:max(58px,7vw);font-weight:900;line-height:.9;margin-bottom:2vh}.repo-meta,.weekly-gain{font-size:max(12px,1vw);opacity:.62;margin-bottom:2vh}.weekly-gain{font-weight:600}.callout{margin-top:5vh;border-left:4px solid currentColor;padding:2.4vh 0 2.4vh 2vw;background:rgba(127,127,127,.08)}.callout-title{font-size:max(12px,.92vw);font-weight:600;margin:0 0 1.6vh;opacity:.7}.callout-text{font-size:max(17px,1.35vw);line-height:1.34;margin:0;opacity:.86;max-width:32ch}.back-title{font-family:'Readex Pro',sans-serif;font-size:max(44px,7.2vw);font-weight:900;line-height:.95;max-width:10ch}.back-meta{font-size:max(12px,1vw);opacity:.55;line-height:1.7;max-width:70ch}.dots{position:fixed;left:50%;bottom:2.5vh;transform:translateX(-50%);display:flex;gap:.55vw;z-index:10}.dot{width:.55vw;height:.55vw;min-width:7px;min-height:7px;border-radius:50%;border:1px solid currentColor;background:transparent;color:#777;opacity:.45;cursor:pointer}.dot.active{background:currentColor;opacity:.9}.repo-left,.repo-right{min-width:0}.repo-headline{overflow-wrap:anywhere}@media(max-width:760px){.page{padding:5vh 7vw 10vh}.repo-page{grid-template-columns:minmax(0,1fr);gap:4vh;align-content:center}.repo-headline{font-size:max(31px,11vw)}.repo-description{font-size:18px}.star-count{font-size:max(48px,16vw)}.callout{margin-top:2vh;padding-left:4vw}.cover-title{font-size:max(48px,17vw)}.cover-subtitle{font-size:20px}.dots{gap:6px}.dot{width:7px;height:7px}}
+</style>
+<style id="magazine-cover-fit">
+/* Size covers against both viewport dimensions, reserving navigation space. */
+.cover {
+  height: 100dvh;
+  min-height: 100dvh;
+  padding: clamp(18px, 5dvh, 56px) 7vw clamp(48px, 9dvh, 96px);
+  gap: clamp(16px, 3dvh, 32px);
+  overflow: hidden;
+}
+.cover > div { flex-shrink: 0; min-width: 0; }
+.cover .cover-title, .cover .cover__title {
+  font-size: clamp(32px, min(7vw, 12dvh), 112px);
+  line-height: 1;
+  max-width: 14ch;
+  margin: clamp(16px, 4dvh, 40px) 0 0;
+  overflow-wrap: normal;
+}
+.cover .cover-subtitle, .cover .cover__subtitle {
+  font-size: clamp(16px, min(1.6vw, 2.8dvh), 26px);
+  line-height: 1.3;
+  max-width: 44ch;
+  margin: 0 0 clamp(12px, 2dvh, 22px);
+}
+.cover .cover-kicker, .cover .cover-date, .cover .cover-issue,
+.cover .cover__meta, .cover .cover__date, .cover .cover__issue {
+  font-size: clamp(11px, min(.9vw, 2dvh), 16px);
+  line-height: 1.5;
+}
+.cover .cover-issue { margin-top: clamp(6px, 1dvh, 12px); }
+.cover .cover__title { margin-bottom: clamp(16px, 3dvh, 32px); }
+.cover .cover__meta, .cover .cover__issue { top: 5dvh; }
+@media (max-width: 760px) {
+  .cover .cover-title, .cover .cover__title {
+    font-size: clamp(28px, min(13vw, 10dvh), 72px);
+    max-width: 100%;
+  }
+  .cover .cover-subtitle, .cover .cover__subtitle { max-width: 100%; }
+}
+@media (max-height: 450px) and (min-width: 761px) {
+  .cover { gap: 12px; padding-top: 16px; padding-bottom: 42px; }
+  .cover .cover-title, .cover .cover__title {
+    font-size: min(6vw, 10dvh);
+    max-width: 22ch;
+    margin-top: 12px;
+  }
+  .cover .cover-subtitle, .cover .cover__subtitle {
+    font-size: 14px;
+    max-width: 64ch;
+    margin-bottom: 8px;
+  }
+}
+</style>
+</head>
+<body>
+<main class="magazine" id="magazine">
+<section class="page cover">
+  <div>
+    <div class="cover-kicker">GitHub Trending Weekly</div>
+    <h1 class="cover-title">GitHub Repo Briefing</h1>
+  </div>
+  <div>
+    <div class="cover-subtitle">Twelve new repositories of the week, summarized by what they do and how to test them</div>
+    <div class="cover-date">December 5, 2026</div>
+    <div class="cover-issue">Issue 33</div>
+  </div>
+</section>
+<section class="page repo-page light">
+  <div class="repo-left">
+    <div class="rank">01</div>
+    <div class="category">Creative Systems</div>
+    <h2 class="repo-headline">sculta</h2>
+    <p class="repo-path"><a href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noopener">wrong-nebula/sculta</a></p>
+    <p class="repo-description">A pure-Rust headless 3D modeling engine for AI agents, available as a CLI, WASM module and MCP server. It uses a pipe language for meshes, boolean operations and zero-GPU preview renders.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">19,224</div>
+    <div class="repo-meta">Stars total / Rust</div>
+    <div class="weekly-gain">Created Dec 2, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Build it from source in a scratch directory, following the README. Model one simple shape with the pipe language and export it. Confirm the output file opens in a glb viewer.</p>
+    </div>
+  </div>
+</section><section class="page repo-page dark">
+  <div class="repo-left">
+    <div class="rank">02</div>
+    <div class="category">Agent Ops</div>
+    <h2 class="repo-headline">mcpfs</h2>
+    <p class="repo-path"><a href="https://github.com/openai/mcpfs" target="_blank" rel="noopener">openai/mcpfs</a></p>
+    <p class="repo-description">A developer demo that exposes MCP servers as a read-only filesystem, mounted with Linux FUSE or served over virtio-fs. Resources and skills open as files, and tools run as shell commands.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">3,855</div>
+    <div class="repo-meta">Stars total / Rust</div>
+    <div class="weekly-gain">Created Dec 1, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Build it in a disposable Linux VM and mount one MCP server you wrote yourself. List the files, open one resource with cat and run one tool from the shell.</p>
+    </div>
+  </div>
+</section><section class="page repo-page light">
+  <div class="repo-left">
+    <div class="rank">03</div>
+    <div class="category">Infrastructure</div>
+    <h2 class="repo-headline">covex-neuron</h2>
+    <p class="repo-path"><a href="https://github.com/Covex-Code/covex-neuron" target="_blank" rel="noopener">Covex-Code/covex-neuron</a></p>
+    <p class="repo-description">An open-source LLM inference engine for AWS Trainium, built on vLLM. It targets per-user token throughput at higher concurrency and serves a 1.1T-parameter mixture-of-experts model on one trn2.48xlarge instance.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">3,475</div>
+    <div class="repo-meta">Stars total / Python</div>
+    <div class="weekly-gain">Created Dec 5, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Read the Get Started and Benchmarks sections without provisioning hardware. Compare the stated instance requirements with your budget, and note one benchmark you could reproduce.</p>
+    </div>
+  </div>
+</section><section class="page repo-page dark">
+  <div class="repo-left">
+    <div class="rank">04</div>
+    <div class="category">Agent Ops</div>
+    <h2 class="repo-headline">skills</h2>
+    <p class="repo-path"><a href="https://github.com/ibelick/skills" target="_blank" rel="noopener">ibelick/skills</a></p>
+    <p class="repo-description">A collection of agent skills, installed with npx skills add. They include extract-taste, which turns a site, image or video into a design canvas, and refine-taste, which brings a result closer to the original.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">3,082</div>
+    <div class="repo-meta">Stars total / Markdown</div>
+    <div class="weekly-gain">Created Nov 30, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Install it in a scratch project and read the SKILL.md of extract-taste. Run it on one public page you own, then check that the palette and fonts match.</p>
+    </div>
+  </div>
+</section><section class="page repo-page light">
+  <div class="repo-left">
+    <div class="rank">05</div>
+    <div class="category">Infrastructure</div>
+    <h2 class="repo-headline">MFlashKV</h2>
+    <p class="repo-path"><a href="https://github.com/MiniMax-AI/MFlashKV" target="_blank" rel="noopener">MiniMax-AI/MFlashKV</a></p>
+    <p class="repo-description">A system that lets accelerator kernels read and write 4 KiB blocks on an NVMe SSD directly. A GPU warp drives a local NVMe queue or a RoCEv2 queue pair, and a Linux target exports the controller queues.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">3,061</div>
+    <div class="repo-meta">Stars total / C++</div>
+    <div class="weekly-gain">Created Dec 5, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Read the accompanying paper and the public headers for your accelerator. Write down the hardware and driver requirements, and confirm whether your setup meets them before building anything.</p>
+    </div>
+  </div>
+</section><section class="page repo-page dark">
+  <div class="repo-left">
+    <div class="rank">06</div>
+    <div class="category">Creative Systems</div>
+    <h2 class="repo-headline">pixelcore</h2>
+    <p class="repo-path"><a href="https://github.com/xikhar/pixelcore" target="_blank" rel="noopener">xikhar/pixelcore</a></p>
+    <p class="repo-description">An agent skill for making lit, layered pixel art, including games, loops, stills, posters and animated characters. It builds each frame from depth planes, materials and light operators instead of sprite sheets.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">2,682</div>
+    <div class="repo-meta">Stars total / JavaScript</div>
+    <div class="weekly-gain">Created Dec 4, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Install the skill in a scratch project and ask your agent for one small still scene from a short text prompt. Inspect the output file and check that it renders.</p>
+    </div>
+  </div>
+</section><section class="page repo-page light">
+  <div class="repo-left">
+    <div class="rank">07</div>
+    <div class="category">Productivity</div>
+    <h2 class="repo-headline">MRNote</h2>
+    <p class="repo-path"><a href="https://github.com/mrnote-ai/MRNote" target="_blank" rel="noopener">mrnote-ai/MRNote</a></p>
+    <p class="repo-description">An AI workspace for notes, a canvas, databases and real Word, Excel, PowerPoint and PDF files. It is built on open-source editors and also offers an MCP interface and an npm SDK.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">2,445</div>
+    <div class="repo-meta">Stars total / TypeScript</div>
+    <div class="weekly-gain">Created Dec 2, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Open the online demo or a local build with a throwaway account and no personal data. Create one note and one canvas, then export one file and check that it opens.</p>
+    </div>
+  </div>
+</section><section class="page repo-page dark">
+  <div class="repo-left">
+    <div class="rank">08</div>
+    <div class="category">Agent Ops</div>
+    <h2 class="repo-headline">Lumine2</h2>
+    <p class="repo-path"><a href="https://github.com/LumineResearch/Lumine2" target="_blank" rel="noopener">LumineResearch/Lumine2</a></p>
+    <p class="repo-description">An open-source generalist game agent built on Qwen3.5-9B. It reads 720p gameplay at 5 Hz, outputs keyboard and mouse actions at 30 Hz and uses two-timescale memory to hold recent frames and earlier thoughts.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">2,087</div>
+    <div class="repo-meta">Stars total / Python</div>
+    <div class="weekly-gain">Created Nov 30, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Read the setup and requirements section without launching a game. Note the model size and GPU requirement, then run only the smallest documented demo if your hardware allows.</p>
+    </div>
+  </div>
+</section><section class="page repo-page light">
+  <div class="repo-left">
+    <div class="rank">09</div>
+    <div class="category">Data &amp; Research</div>
+    <h2 class="repo-headline">Lyra</h2>
+    <p class="repo-path"><a href="https://github.com/luka0x12/Lyra" target="_blank" rel="noopener">luka0x12/Lyra</a></p>
+    <p class="repo-description">A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens on a single RTX 3060 Ti. The repository holds the data streaming, pretraining, fine-tuning and terminal chat code.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">1,969</div>
+    <div class="repo-meta">Stars total / Python</div>
+    <div class="weekly-gain">Created Dec 2, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Download the instruct weights linked in the README into a scratch directory. Run the terminal chat on CPU with one short prompt and check that it returns text.</p>
+    </div>
+  </div>
+</section><section class="page repo-page dark">
+  <div class="repo-left">
+    <div class="rank">10</div>
+    <div class="category">Infrastructure</div>
+    <h2 class="repo-headline">tela</h2>
+    <p class="repo-path"><a href="https://github.com/sfumato-ai/tela" target="_blank" rel="noopener">sfumato-ai/tela</a></p>
+    <p class="repo-description">A C++20 and CUDA inference engine for MiniMax-H3 video, audio and 16 MP stills. It supports NVIDIA RTX 30, 40 and 50 series GPUs and ships a CLI, a server and INT4 and NVFP4 weights.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">1,880</div>
+    <div class="repo-meta">Stars total / C++</div>
+    <div class="weekly-gain">Created Nov 29, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Check that your GPU architecture is on the supported list. If it is, follow the Quickstart for one small generation and confirm the output file plays.</p>
+    </div>
+  </div>
+</section><section class="page repo-page light">
+  <div class="repo-left">
+    <div class="rank">11</div>
+    <div class="category">Data &amp; Research</div>
+    <h2 class="repo-headline">how-agentic</h2>
+    <p class="repo-path"><a href="https://github.com/datawhalechina/how-agentic" target="_blank" rel="noopener">datawhalechina/how-agentic</a></p>
+    <p class="repo-description">A Chinese-language handbook on designing AI agents from scratch. It covers how agents act, context organization and environment interaction, and later sections break down popular agent applications.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">1,602</div>
+    <div class="repo-meta">Stars total / Python</div>
+    <div class="weekly-gain">Created Dec 4, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Read the introduction and one chapter in the online version. Reproduce one small example from it in a scratch directory and note any step that did not work.</p>
+    </div>
+  </div>
+</section><section class="page repo-page dark">
+  <div class="repo-left">
+    <div class="rank">12</div>
+    <div class="category">Data &amp; Research</div>
+    <h2 class="repo-headline">formal-papers</h2>
+    <p class="repo-path"><a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener">google-deepmind/formal-papers</a></p>
+    <p class="repo-description">An open collection of machine-checked Lean 4 formalizations of mathematics and computer science papers, built on PaperLib, a shared library of definitions and theorems that extends Mathlib.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">1,577</div>
+    <div class="repo-meta">Stars total / Lean</div>
+    <div class="weekly-gain">Created Dec 4, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Clone it in a scratch directory and install Lean through elan. Build one paper&#x27;s formalization and check that it compiles without errors.</p>
+    </div>
+  </div>
+</section>
+<section class="page back">
+  <div class="cover-kicker">End of Issue</div>
+  <div class="back-title">Check the links. Test one repo.</div>
+  <div class="back-meta">GitHub Trending Weekly / Issue 33<br>Generated by Claude from the GitHub search API: repositories created in the week ending December 5, 2026, ranked by stars at publication</div>
+</section>
+</main>
+<div class="dots" id="dots"></div>
+<script>
+const magazine = document.getElementById('magazine');
+const total = magazine.children.length;
+const dots = document.getElementById('dots');
+let current = 0;
+let lastWheel = 0;
+for (let i = 0; i < total; i++) {
+  const dot = document.createElement('button');
+  dot.className = 'dot';
+  dot.type = 'button';
+  dot.setAttribute('aria-label', `Go to page ${i + 1}`);
+  dot.addEventListener('click', () => go(i));
+  dots.appendChild(dot);
+}
+function go(index) {
+  current = Math.max(0, Math.min(total - 1, index));
+  magazine.style.transform = `translateX(-${current * 100}vw)`;
+  [...dots.children].forEach((dot, i) => dot.classList.toggle('active', i === current));
+}
+document.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight') go(current + 1);
+  if (event.key === 'ArrowLeft') go(current - 1);
+});
+document.addEventListener('wheel', event => {
+  const now = Date.now();
+  if (now - lastWheel < 700) return;
+  if (Math.abs(event.deltaY) < 10 && Math.abs(event.deltaX) < 10) return;
+  lastWheel = now;
+  go(current + (event.deltaY > 0 || event.deltaX > 0 ? 1 : -1));
+}, { passive: true });
+let touchStart = null;
+document.addEventListener('touchstart', event => {
+  touchStart = event.changedTouches[0].clientX;
+}, { passive: true });
+document.addEventListener('touchend', event => {
+  if (touchStart === null) return;
+  const delta = touchStart - event.changedTouches[0].clientX;
+  if (Math.abs(delta) > 50) go(current + (delta > 0 ? 1 : -1));
+  touchStart = null;
+}, { passive: true });
+go(0);
+</script>
+</body>
+</html>

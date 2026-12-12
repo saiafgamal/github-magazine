@@ -1949,5 +1949,173 @@
     "description": "A Rust command-line linter, based on A Philosophy of Software Design, that flags shallow modules, leaked fields, module cycles and tangles in a codebase using rust-analyzer.",
     "first_test": "Install it with cargo and run it on a small Rust project in a scratch checkout. Fix one reported item by hand and re-run to confirm the count drops.",
     "source_issue": "2026-11-28"
+  },
+  "wrong-nebula/sculta": {
+    "name": "sculta",
+    "category": "Creative Systems",
+    "description": "A pure-Rust headless 3D modeling engine for AI agents, available as a CLI, WASM module and MCP server. It uses a pipe language for meshes, boolean operations and zero-GPU preview renders.",
+    "first_test": "Build it from source in a scratch directory, following the README. Model one simple shape with the pipe language and export it. Confirm the output file opens in a glb viewer.",
+    "source_issue": "2026-12-05"
+  },
+  "openai/mcpfs": {
+    "name": "mcpfs",
+    "category": "Agent Ops",
+    "description": "A developer demo that exposes MCP servers as a read-only filesystem, mounted with Linux FUSE or served over virtio-fs. Resources and skills open as files, and tools run as shell commands.",
+    "first_test": "Build it in a disposable Linux VM and mount one MCP server you wrote yourself. List the files, open one resource with cat and run one tool from the shell.",
+    "source_issue": "2026-12-05"
+  },
+  "Covex-Code/covex-neuron": {
+    "name": "covex-neuron",
+    "category": "Infrastructure",
+    "description": "An open-source LLM inference engine for AWS Trainium, built on vLLM. It targets per-user token throughput at higher concurrency and serves a 1.1T-parameter mixture-of-experts model on one trn2.48xlarge instance.",
+    "first_test": "Read the Get Started and Benchmarks sections without provisioning hardware. Compare the stated instance requirements with your budget, and note one benchmark you could reproduce.",
+    "source_issue": "2026-12-05"
+  },
+  "ibelick/skills": {
+    "name": "skills",
+    "category": "Agent Ops",
+    "description": "A collection of agent skills, installed with npx skills add. They include extract-taste, which turns a site, image or video into a design canvas, and refine-taste, which brings a result closer to the original.",
+    "first_test": "Install it in a scratch project and read the SKILL.md of extract-taste. Run it on one public page you own, then check that the palette and fonts match.",
+    "source_issue": "2026-12-05"
+  },
+  "MiniMax-AI/MFlashKV": {
+    "name": "MFlashKV",
+    "category": "Infrastructure",
+    "description": "A system that lets accelerator kernels read and write 4 KiB blocks on an NVMe SSD directly. A GPU warp drives a local NVMe queue or a RoCEv2 queue pair, and a Linux target exports the controller queues.",
+    "first_test": "Read the accompanying paper and the public headers for your accelerator. Write down the hardware and driver requirements, and confirm whether your setup meets them before building anything.",
+    "source_issue": "2026-12-05"
+  },
+  "xikhar/pixelcore": {
+    "name": "pixelcore",
+    "category": "Creative Systems",
+    "description": "An agent skill for making lit, layered pixel art, including games, loops, stills, posters and animated characters. It builds each frame from depth planes, materials and light operators instead of sprite sheets.",
+    "first_test": "Install the skill in a scratch project and ask your agent for one small still scene from a short text prompt. Inspect the output file and check that it renders.",
+    "source_issue": "2026-12-05"
+  },
+  "mrnote-ai/MRNote": {
+    "name": "MRNote",
+    "category": "Productivity",
+    "description": "An AI workspace for notes, a canvas, databases and real Word, Excel, PowerPoint and PDF files. It is built on open-source editors and also offers an MCP interface and an npm SDK.",
+    "first_test": "Open the online demo or a local build with a throwaway account and no personal data. Create one note and one canvas, then export one file and check that it opens.",
+    "source_issue": "2026-12-05"
+  },
+  "LumineResearch/Lumine2": {
+    "name": "Lumine2",
+    "category": "Agent Ops",
+    "description": "An open-source generalist game agent built on Qwen3.5-9B. It reads 720p gameplay at 5 Hz, outputs keyboard and mouse actions at 30 Hz and uses two-timescale memory to hold recent frames and earlier thoughts.",
+    "first_test": "Read the setup and requirements section without launching a game. Note the model size and GPU requirement, then run only the smallest documented demo if your hardware allows.",
+    "source_issue": "2026-12-05"
+  },
+  "luka0x12/Lyra": {
+    "name": "Lyra",
+    "category": "Data & Research",
+    "description": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens on a single RTX 3060 Ti. The repository holds the data streaming, pretraining, fine-tuning and terminal chat code.",
+    "first_test": "Download the instruct weights linked in the README into a scratch directory. Run the terminal chat on CPU with one short prompt and check that it returns text.",
+    "source_issue": "2026-12-05"
+  },
+  "sfumato-ai/tela": {
+    "name": "tela",
+    "category": "Infrastructure",
+    "description": "A C++20 and CUDA inference engine for MiniMax-H3 video, audio and 16 MP stills. It supports NVIDIA RTX 30, 40 and 50 series GPUs and ships a CLI, a server and INT4 and NVFP4 weights.",
+    "first_test": "Check that your GPU architecture is on the supported list. If it is, follow the Quickstart for one small generation and confirm the output file plays.",
+    "source_issue": "2026-12-05"
+  },
+  "HKUDS/Game-Anything": {
+    "name": "Game-Anything",
+    "category": "Creative Systems",
+    "description": "An agent-native platform that turns a topic you want to learn into an interactive game. It offers genre templates, a GameHub for community games and training environments for agents.",
+    "first_test": "Follow the Quick Start in a scratch directory and play one bundled game, such as the Big-O sorting game. Check that your choices change the outcome.",
+    "source_issue": "2026-12-12"
+  },
+  "QwenLM/Qwen-SVG": {
+    "name": "Qwen-SVG",
+    "category": "Creative Systems",
+    "description": "A research project that represents images, video, text and audio as code inside one SVG file. Paths draw shapes, CSS animation drives motion, and a JavaScript decoder rebuilds sound.",
+    "first_test": "Open one of the example SVG files from the repository in a browser. Inspect its source, change one color value and reload to confirm the picture changes.",
+    "source_issue": "2026-12-12"
+  },
+  "Misakago/langcore-live2d-studio": {
+    "name": "langcore-live2d-studio",
+    "category": "Creative Systems",
+    "description": "A browser-based Live2D studio whose characters follow your face through the camera. It has layer, expression, physics and snapshot panels, and runs as a static site. The README is in Chinese.",
+    "first_test": "Run npm install and npm run dev in a scratch checkout. Pick one character, try one expression, then save a PNG snapshot and check that the file opens.",
+    "source_issue": "2026-12-12"
+  },
+  "sai2fast/zword": {
+    "name": "zword",
+    "category": "Code Intelligence",
+    "description": "A Rust reverse-engineering engine for AI agents. It reads executables, libraries, firmware and app packages, finds functions and references, and decompiles to typed C through a CLI and an MCP server.",
+    "first_test": "Run it on a small binary you compiled yourself, in a scratch directory. Decompile one function and compare the output with your source.",
+    "source_issue": "2026-12-12"
+  },
+  "51bodila/quant-trading-math": {
+    "name": "quant-trading-math",
+    "category": "Data & Research",
+    "description": "A Python library of 50 quant-trading formulas in 10 levels, built on numpy and scipy. It has 152 functions with tests and also exposes them as MCP tools.",
+    "first_test": "Install it in a fresh virtual environment and call one formula on a small made-up array. Compare the result with a hand calculation. Do not connect it to a live account.",
+    "source_issue": "2026-12-12"
+  },
+  "QwinkleTee/fastsh": {
+    "name": "fastsh",
+    "category": "Agent Ops",
+    "description": "A standalone Windows executable that keeps one shell running for AI coding agents. It avoids starting a new PowerShell or Git Bash process per command and returns when a command finishes.",
+    "first_test": "Run it in a scratch folder on Windows with a test agent. Time one short command before and after enabling it and compare the results.",
+    "source_issue": "2026-12-12"
+  },
+  "anomalyco/tear": {
+    "name": "tear",
+    "category": "Code Intelligence",
+    "description": "A toolkit for finding concurrency, state and protocol bugs. It drives real apps through actions in many orders, checks invariants after each step and supports property-based testing in several languages.",
+    "first_test": "Try it on a small toy project in a scratch checkout. Write one model with one invariant and run it, then confirm it reports a failure you introduce on purpose.",
+    "source_issue": "2026-12-12"
+  },
+  "shengshu-ai/Vidu-S3": {
+    "name": "Vidu-S3",
+    "category": "Creative Systems",
+    "description": "An open real-time video model release with Avatar, which animates a portrait with lip sync, and Editing, which changes live or recorded video from prompts. It includes inference code and a browser client.",
+    "first_test": "Read the quick start hardware list first. If your GPUs qualify, run the offline CLI on the included sample input and check that it writes a video file.",
+    "source_issue": "2026-12-12"
+  },
+  "facebookresearch/universal-brain": {
+    "name": "universal-brain",
+    "category": "Data & Research",
+    "description": "A foundation model for brain recordings from EEG, MEG, iEEG, fMRI and fNIRS. It tokenizes signals from every device into one model, and the repository covers pretraining and the 74-task NeuralBench evaluation.",
+    "first_test": "Install it in a fresh virtual environment and follow the embedding quickstart on a small sample recording. Check that the output has the shape the README describes.",
+    "source_issue": "2026-12-12"
+  },
+  "Aditya1404Sal/wasmdroid": {
+    "name": "wasmdroid",
+    "category": "Open Source",
+    "description": "An independent project that runs Android 17 (LineageOS 24) inside a browser tab, using the Linux kernel compiled to WebAssembly. It offers an app drawer, a terminal and a private relay for web access.",
+    "first_test": "Open the hosted demo in a private browser window with no accounts. Launch the app drawer, then open the terminal and check that a basic command runs.",
+    "source_issue": "2026-12-12"
+  },
+  "liebridunin1973/meshmuse": {
+    "name": "meshmuse",
+    "category": "Creative Systems",
+    "description": "A Blender add-on that acts as an AI assistant and MCP bridge. It builds objects, materials and lights from plain-language requests with a local or cloud model, with a checkpoint before each change.",
+    "first_test": "Install the ZIP in Blender in a scratch scene and connect a local model. Ask for one simple object, then use the checkpoint to undo the change.",
+    "source_issue": "2026-12-12"
+  },
+  "ACE-Music/ACE-Music-V1-Flash": {
+    "name": "ACE-Music-V1-Flash",
+    "category": "Creative Systems",
+    "description": "An open-weight music generation model built for local inference. It is based on Qwen3.5 2B modified into a looped transformer and streams whole songs faster than playback on suitable hardware.",
+    "first_test": "Follow the install steps in a clean environment and generate one 30-second clip from a short text prompt. Play it back and confirm the file is not empty.",
+    "source_issue": "2026-12-12"
+  },
+  "datawhalechina/how-agentic": {
+    "name": "how-agentic",
+    "category": "Data & Research",
+    "description": "A Chinese-language handbook on designing AI agents from scratch. It covers how agents act, context organization and environment interaction, and later sections break down popular agent applications.",
+    "first_test": "Read the introduction and one chapter in the online version. Reproduce one small example from it in a scratch directory and note any step that did not work.",
+    "source_issue": "2026-12-05"
+  },
+  "google-deepmind/formal-papers": {
+    "name": "formal-papers",
+    "category": "Data & Research",
+    "description": "An open collection of machine-checked Lean 4 formalizations of mathematics and computer science papers, built on PaperLib, a shared library of definitions and theorems that extends Mathlib.",
+    "first_test": "Clone it in a scratch directory and install Lean through elan. Build one paper's formalization and check that it compiles without errors.",
+    "source_issue": "2026-12-05"
   }
 }

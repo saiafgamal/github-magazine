@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub Trending Weekly - December 12, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@160..700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0d0d0d;color:#f4f1eb}body{font-family:'Readex Pro',sans-serif}a{color:inherit;text-decoration-color:currentColor;text-underline-offset:.18em}.magazine{display:flex;width:1400vw;height:100vh;transition:transform .6s cubic-bezier(.76,0,.24,1)}.page{position:relative;width:100vw;height:100vh;flex:0 0 100vw;padding:7vh 7vw 10vh;overflow:hidden}.cover,.back{display:flex;flex-direction:column;justify-content:space-between;background:#0d0d0d;color:#f4f1eb}.cover-kicker,.cover-date,.cover-issue,.back-meta,.category,.repo-meta,.weekly-gain,.callout-title{font-family:'Readex Pro',sans-serif;text-transform:uppercase;letter-spacing:.14em}.cover-kicker{font-size:max(12px,1vw);opacity:.55}.cover-title{font-family:'Readex Pro',sans-serif;font-size:max(48px,8.5vw);font-weight:900;line-height:.9;max-width:11ch}.cover-subtitle{font-size:max(20px,2.2vw);line-height:1.2;max-width:28ch;opacity:.82}.cover-date{font-size:max(13px,1.1vw);opacity:.5}.cover-issue{font-size:max(12px,.9vw);opacity:.45;margin-top:2vh}.repo-page{display:grid;grid-template-columns:55fr 45fr;gap:5vw;align-items:center}.repo-page.light{background:#f4f1eb;color:#111}.repo-page.dark{background:#111;color:#f4f1eb}.repo-left,.repo-right{position:relative;z-index:1}.rank{position:absolute;z-index:-1;top:-15vh;left:-4vw;font-family:'Readex Pro',sans-serif;font-size:33vw;font-weight:900;line-height:1;opacity:.07}.category{font-size:max(12px,1vw);font-weight:600;opacity:.58;margin-bottom:3vh}.repo-headline{font-family:'Readex Pro',sans-serif;font-size:max(34px,5.2vw);font-weight:900;line-height:1.02;margin:0 0 3vh;letter-spacing:0}.repo-path{font-family:'Readex Pro',sans-serif;font-size:max(14px,1.12vw);margin:0 0 3vh;overflow-wrap:anywhere}.repo-description{font-size:max(18px,1.5vw);line-height:1.34;max-width:48ch;margin:0;opacity:.86}.star-count{font-family:'Readex Pro',sans-serif;font-size:max(58px,7vw);font-weight:900;line-height:.9;margin-bottom:2vh}.repo-meta,.weekly-gain{font-size:max(12px,1vw);opacity:.62;margin-bottom:2vh}.weekly-gain{font-weight:600}.callout{margin-top:5vh;border-left:4px solid currentColor;padding:2.4vh 0 2.4vh 2vw;background:rgba(127,127,127,.08)}.callout-title{font-size:max(12px,.92vw);font-weight:600;margin:0 0 1.6vh;opacity:.7}.callout-text{font-size:max(17px,1.35vw);line-height:1.34;margin:0;opacity:.86;max-width:32ch}.back-title{font-family:'Readex Pro',sans-serif;font-size:max(44px,7.2vw);font-weight:900;line-height:.95;max-width:10ch}.back-meta{font-size:max(12px,1vw);opacity:.55;line-height:1.7;max-width:70ch}.dots{position:fixed;left:50%;bottom:2.5vh;transform:translateX(-50%);display:flex;gap:.55vw;z-index:10}.dot{width:.55vw;height:.55vw;min-width:7px;min-height:7px;border-radius:50%;border:1px solid currentColor;background:transparent;color:#777;opacity:.45;cursor:pointer}.dot.active{background:currentColor;opacity:.9}.repo-left,.repo-right{min-width:0}.repo-headline{overflow-wrap:anywhere}@media(max-width:760px){.page{padding:5vh 7vw 10vh}.repo-page{grid-template-columns:minmax(0,1fr);gap:4vh;align-content:center}.repo-headline{font-size:max(31px,11vw)}.repo-description{font-size:18px}.star-count{font-size:max(48px,16vw)}.callout{margin-top:2vh;padding-left:4vw}.cover-title{font-size:max(48px,17vw)}.cover-subtitle{font-size:20px}.dots{gap:6px}.dot{width:7px;height:7px}}
+</style>
+<style id="magazine-cover-fit">
+/* Size covers against both viewport dimensions, reserving navigation space. */
+.cover {
+  height: 100dvh;
+  min-height: 100dvh;
+  padding: clamp(18px, 5dvh, 56px) 7vw clamp(48px, 9dvh, 96px);
+  gap: clamp(16px, 3dvh, 32px);
+  overflow: hidden;
+}
+.cover > div { flex-shrink: 0; min-width: 0; }
+.cover .cover-title, .cover .cover__title {
+  font-size: clamp(32px, min(7vw, 12dvh), 112px);
+  line-height: 1;
+  max-width: 14ch;
+  margin: clamp(16px, 4dvh, 40px) 0 0;
+  overflow-wrap: normal;
+}
+.cover .cover-subtitle, .cover .cover__subtitle {
+  font-size: clamp(16px, min(1.6vw, 2.8dvh), 26px);
+  line-height: 1.3;
+  max-width: 44ch;
+  margin: 0 0 clamp(12px, 2dvh, 22px);
+}
+.cover .cover-kicker, .cover .cover-date, .cover .cover-issue,
+.cover .cover__meta, .cover .cover__date, .cover .cover__issue {
+  font-size: clamp(11px, min(.9vw, 2dvh), 16px);
+  line-height: 1.5;
+}
+.cover .cover-issue { margin-top: clamp(6px, 1dvh, 12px); }
+.cover .cover__title { margin-bottom: clamp(16px, 3dvh, 32px); }
+.cover .cover__meta, .cover .cover__issue { top: 5dvh; }
+@media (max-width: 760px) {
+  .cover .cover-title, .cover .cover__title {
+    font-size: clamp(28px, min(13vw, 10dvh), 72px);
+    max-width: 100%;
+  }
+  .cover .cover-subtitle, .cover .cover__subtitle { max-width: 100%; }
+}
+@media (max-height: 450px) and (min-width: 761px) {
+  .cover { gap: 12px; padding-top: 16px; padding-bottom: 42px; }
+  .cover .cover-title, .cover .cover__title {
+    font-size: min(6vw, 10dvh);
+    max-width: 22ch;
+    margin-top: 12px;
+  }
+  .cover .cover-subtitle, .cover .cover__subtitle {
+    font-size: 14px;
+    max-width: 64ch;
+    margin-bottom: 8px;
+  }
+}
+</style>
+</head>
+<body>
+<main class="magazine" id="magazine">
+<section class="page cover">
+  <div>
+    <div class="cover-kicker">GitHub Trending Weekly</div>
+    <h1 class="cover-title">GitHub Repo Briefing</h1>
+  </div>
+  <div>
+    <div class="cover-subtitle">Twelve new repositories of the week, summarized by what they do and how to test them</div>
+    <div class="cover-date">December 12, 2026</div>
+    <div class="cover-issue">Issue 34</div>
+  </div>
+</section>
+<section class="page repo-page light">
+  <div class="repo-left">
+    <div class="rank">01</div>
+    <div class="category">Creative Systems</div>
+    <h2 class="repo-headline">Game-Anything</h2>
+    <p class="repo-path"><a href="https://github.com/HKUDS/Game-Anything" target="_blank" rel="noopener">HKUDS/Game-Anything</a></p>
+    <p class="repo-description">An agent-native platform that turns a topic you want to learn into an interactive game. It offers genre templates, a GameHub for community games and training environments for agents.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">6,451</div>
+    <div class="repo-meta">Stars total / JavaScript</div>
+    <div class="weekly-gain">Created Dec 6, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Follow the Quick Start in a scratch directory and play one bundled game, such as the Big-O sorting game. Check that your choices change the outcome.</p>
+    </div>
+  </div>
+</section><section class="page repo-page dark">
+  <div class="repo-left">
+    <div class="rank">02</div>
+    <div class="category">Data &amp; Research</div>
+    <h2 class="repo-headline">quant-trading-math</h2>
+    <p class="repo-path"><a href="https://github.com/51bodila/quant-trading-math" target="_blank" rel="noopener">51bodila/quant-trading-math</a></p>
+    <p class="repo-description">A Python library of 50 quant-trading formulas in 10 levels, built on numpy and scipy. It has 152 functions with tests and also exposes them as MCP tools.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">3,644</div>
+    <div class="repo-meta">Stars total / Python</div>
+    <div class="weekly-gain">Created Dec 9, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Install it in a fresh virtual environment and call one formula on a small made-up array. Compare the result with a hand calculation. Do not connect it to a live account.</p>
+    </div>
+  </div>
+</section><section class="page repo-page light">
+  <div class="repo-left">
+    <div class="rank">03</div>
+    <div class="category">Creative Systems</div>
+    <h2 class="repo-headline">langcore-live2d-studio</h2>
+    <p class="repo-path"><a href="https://github.com/Misakago/langcore-live2d-studio" target="_blank" rel="noopener">Misakago/langcore-live2d-studio</a></p>
+    <p class="repo-description">A browser-based Live2D studio whose characters follow your face through the camera. It has layer, expression, physics and snapshot panels, and runs as a static site. The README is in Chinese.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">2,871</div>
+    <div class="repo-meta">Stars total / TypeScript</div>
+    <div class="weekly-gain">Created Dec 9, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Run npm install and npm run dev in a scratch checkout. Pick one character, try one expression, then save a PNG snapshot and check that the file opens.</p>
+    </div>
+  </div>
+</section><section class="page repo-page dark">
+  <div class="repo-left">
+    <div class="rank">04</div>
+    <div class="category">Creative Systems</div>
+    <h2 class="repo-headline">Qwen-SVG</h2>
+    <p class="repo-path"><a href="https://github.com/QwenLM/Qwen-SVG" target="_blank" rel="noopener">QwenLM/Qwen-SVG</a></p>
+    <p class="repo-description">A research project that represents images, video, text and audio as code inside one SVG file. Paths draw shapes, CSS animation drives motion, and a JavaScript decoder rebuilds sound.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">2,870</div>
+    <div class="repo-meta">Stars total / No primary language</div>
+    <div class="weekly-gain">Created Dec 8, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Open one of the example SVG files from the repository in a browser. Inspect its source, change one color value and reload to confirm the picture changes.</p>
+    </div>
+  </div>
+</section><section class="page repo-page light">
+  <div class="repo-left">
+    <div class="rank">05</div>
+    <div class="category">Code Intelligence</div>
+    <h2 class="repo-headline">zword</h2>
+    <p class="repo-path"><a href="https://github.com/sai2fast/zword" target="_blank" rel="noopener">sai2fast/zword</a></p>
+    <p class="repo-description">A Rust reverse-engineering engine for AI agents. It reads executables, libraries, firmware and app packages, finds functions and references, and decompiles to typed C through a CLI and an MCP server.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">2,650</div>
+    <div class="repo-meta">Stars total / Rust</div>
+    <div class="weekly-gain">Created Dec 7, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Run it on a small binary you compiled yourself, in a scratch directory. Decompile one function and compare the output with your source.</p>
+    </div>
+  </div>
+</section><section class="page repo-page dark">
+  <div class="repo-left">
+    <div class="rank">06</div>
+    <div class="category">Agent Ops</div>
+    <h2 class="repo-headline">fastsh</h2>
+    <p class="repo-path"><a href="https://github.com/QwinkleTee/fastsh" target="_blank" rel="noopener">QwinkleTee/fastsh</a></p>
+    <p class="repo-description">A standalone Windows executable that keeps one shell running for AI coding agents. It avoids starting a new PowerShell or Git Bash process per command and returns when a command finishes.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">2,038</div>
+    <div class="repo-meta">Stars total / Rust</div>
+    <div class="weekly-gain">Created Dec 6, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Run it in a scratch folder on Windows with a test agent. Time one short command before and after enabling it and compare the results.</p>
+    </div>
+  </div>
+</section><section class="page repo-page light">
+  <div class="repo-left">
+    <div class="rank">07</div>
+    <div class="category">Code Intelligence</div>
+    <h2 class="repo-headline">tear</h2>
+    <p class="repo-path"><a href="https://github.com/anomalyco/tear" target="_blank" rel="noopener">anomalyco/tear</a></p>
+    <p class="repo-description">A toolkit for finding concurrency, state and protocol bugs. It drives real apps through actions in many orders, checks invariants after each step and supports property-based testing in several languages.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">1,633</div>
+    <div class="repo-meta">Stars total / TypeScript</div>
+    <div class="weekly-gain">Created Dec 10, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Try it on a small toy project in a scratch checkout. Write one model with one invariant and run it, then confirm it reports a failure you introduce on purpose.</p>
+    </div>
+  </div>
+</section><section class="page repo-page dark">
+  <div class="repo-left">
+    <div class="rank">08</div>
+    <div class="category">Creative Systems</div>
+    <h2 class="repo-headline">Vidu-S3</h2>
+    <p class="repo-path"><a href="https://github.com/shengshu-ai/Vidu-S3" target="_blank" rel="noopener">shengshu-ai/Vidu-S3</a></p>
+    <p class="repo-description">An open real-time video model release with Avatar, which animates a portrait with lip sync, and Editing, which changes live or recorded video from prompts. It includes inference code and a browser client.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">1,501</div>
+    <div class="repo-meta">Stars total / Python</div>
+    <div class="weekly-gain">Created Dec 7, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Read the quick start hardware list first. If your GPUs qualify, run the offline CLI on the included sample input and check that it writes a video file.</p>
+    </div>
+  </div>
+</section><section class="page repo-page light">
+  <div class="repo-left">
+    <div class="rank">09</div>
+    <div class="category">Data &amp; Research</div>
+    <h2 class="repo-headline">universal-brain</h2>
+    <p class="repo-path"><a href="https://github.com/facebookresearch/universal-brain" target="_blank" rel="noopener">facebookresearch/universal-brain</a></p>
+    <p class="repo-description">A foundation model for brain recordings from EEG, MEG, iEEG, fMRI and fNIRS. It tokenizes signals from every device into one model, and the repository covers pretraining and the 74-task NeuralBench evaluation.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">1,461</div>
+    <div class="repo-meta">Stars total / Jupyter Notebook</div>
+    <div class="weekly-gain">Created Dec 9, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Install it in a fresh virtual environment and follow the embedding quickstart on a small sample recording. Check that the output has the shape the README describes.</p>
+    </div>
+  </div>
+</section><section class="page repo-page dark">
+  <div class="repo-left">
+    <div class="rank">10</div>
+    <div class="category">Open Source</div>
+    <h2 class="repo-headline">wasmdroid</h2>
+    <p class="repo-path"><a href="https://github.com/Aditya1404Sal/wasmdroid" target="_blank" rel="noopener">Aditya1404Sal/wasmdroid</a></p>
+    <p class="repo-description">An independent project that runs Android 17 (LineageOS 24) inside a browser tab, using the Linux kernel compiled to WebAssembly. It offers an app drawer, a terminal and a private relay for web access.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">1,442</div>
+    <div class="repo-meta">Stars total / JavaScript</div>
+    <div class="weekly-gain">Created Dec 6, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Open the hosted demo in a private browser window with no accounts. Launch the app drawer, then open the terminal and check that a basic command runs.</p>
+    </div>
+  </div>
+</section><section class="page repo-page light">
+  <div class="repo-left">
+    <div class="rank">11</div>
+    <div class="category">Creative Systems</div>
+    <h2 class="repo-headline">meshmuse</h2>
+    <p class="repo-path"><a href="https://github.com/liebridunin1973/meshmuse" target="_blank" rel="noopener">liebridunin1973/meshmuse</a></p>
+    <p class="repo-description">A Blender add-on that acts as an AI assistant and MCP bridge. It builds objects, materials and lights from plain-language requests with a local or cloud model, with a checkpoint before each change.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">1,436</div>
+    <div class="repo-meta">Stars total / No primary language</div>
+    <div class="weekly-gain">Created Dec 7, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Install the ZIP in Blender in a scratch scene and connect a local model. Ask for one simple object, then use the checkpoint to undo the change.</p>
+    </div>
+  </div>
+</section><section class="page repo-page dark">
+  <div class="repo-left">
+    <div class="rank">12</div>
+    <div class="category">Creative Systems</div>
+    <h2 class="repo-headline">ACE-Music-V1-Flash</h2>
+    <p class="repo-path"><a href="https://github.com/ACE-Music/ACE-Music-V1-Flash" target="_blank" rel="noopener">ACE-Music/ACE-Music-V1-Flash</a></p>
+    <p class="repo-description">An open-weight music generation model built for local inference. It is based on Qwen3.5 2B modified into a looped transformer and streams whole songs faster than playback on suitable hardware.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">1,145</div>
+    <div class="repo-meta">Stars total / Python</div>
+    <div class="weekly-gain">Created Dec 11, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Follow the install steps in a clean environment and generate one 30-second clip from a short text prompt. Play it back and confirm the file is not empty.</p>
+    </div>
+  </div>
+</section>
+<section class="page back">
+  <div class="cover-kicker">End of Issue</div>
+  <div class="back-title">Check the links. Test one repo.</div>
+  <div class="back-meta">GitHub Trending Weekly / Issue 34<br>Generated by Claude from the GitHub search API: repositories created in the week ending December 12, 2026, ranked by stars at publication</div>
+</section>
+</main>
+<div class="dots" id="dots"></div>
+<script>
+const magazine = document.getElementById('magazine');
+const total = magazine.children.length;
+const dots = document.getElementById('dots');
+let current = 0;
+let lastWheel = 0;
+for (let i = 0; i < total; i++) {
+  const dot = document.createElement('button');
+  dot.className = 'dot';
+  dot.type = 'button';
+  dot.setAttribute('aria-label', `Go to page ${i + 1}`);
+  dot.addEventListener('click', () => go(i));
+  dots.appendChild(dot);
+}
+function go(index) {
+  current = Math.max(0, Math.min(total - 1, index));
+  magazine.style.transform = `translateX(-${current * 100}vw)`;
+  [...dots.children].forEach((dot, i) => dot.classList.toggle('active', i === current));
+}
+document.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight') go(current + 1);
+  if (event.key === 'ArrowLeft') go(current - 1);
+});
+document.addEventListener('wheel', event => {
+  const now = Date.now();
+  if (now - lastWheel < 700) return;
+  if (Math.abs(event.deltaY) < 10 && Math.abs(event.deltaX) < 10) return;
+  lastWheel = now;
+  go(current + (event.deltaY > 0 || event.deltaX > 0 ? 1 : -1));
+}, { passive: true });
+let touchStart = null;
+document.addEventListener('touchstart', event => {
+  touchStart = event.changedTouches[0].clientX;
+}, { passive: true });
+document.addEventListener('touchend', event => {
+  if (touchStart === null) return;
+  const delta = touchStart - event.changedTouches[0].clientX;
+  if (Math.abs(delta) > 50) go(current + (delta > 0 ? 1 : -1));
+  touchStart = null;
+}, { passive: true });
+go(0);
+</script>
+</body>
+</html>

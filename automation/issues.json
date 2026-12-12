@@ -13,5 +13,11 @@
   },
   "2026-11-28": {
     "topic": "Local game studios, assembly-level LLMs, haptic sound"
+  },
+  "2026-12-05": {
+    "topic": "Agent tooling, inference engines, pixel art skills"
+  },
+  "2026-12-12": {
+    "topic": "Learning games, SVG as code, decompiling for agents"
   }
 }

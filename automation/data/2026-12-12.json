@@ -1,0 +1,98 @@
+[
+  {
+    "full_name": "HKUDS/Game-Anything",
+    "name": "Game-Anything",
+    "stars": "6,451",
+    "created": "2026-12-06",
+    "language": "JavaScript",
+    "html_description": "Game-Anything: Play Games. Learn Anything"
+  },
+  {
+    "full_name": "51bodila/quant-trading-math",
+    "name": "quant-trading-math",
+    "stars": "3,644",
+    "created": "2026-12-09",
+    "language": "Python",
+    "html_description": "The math behind quant trading bots: 10 levels, 50 formulas, 148 tested Python functions for any trading system. Interview questions included."
+  },
+  {
+    "full_name": "Misakago/langcore-live2d-studio",
+    "name": "langcore-live2d-studio",
+    "stars": "2,871",
+    "created": "2026-12-09",
+    "language": "TypeScript",
+    "html_description": "Zero-SDK WebGL2 Live2D Studio for LangCore (47-part Nano Banana 3 rig, Physics3, local ARKit 52 privacy face tracking, 5-language desktop & mobile UI + Agent Skill)"
+  },
+  {
+    "full_name": "QwenLM/Qwen-SVG",
+    "name": "Qwen-SVG",
+    "stars": "2,870",
+    "created": "2026-12-08",
+    "language": "",
+    "html_description": ""
+  },
+  {
+    "full_name": "sai2fast/zword",
+    "name": "zword",
+    "stars": "2,650",
+    "created": "2026-12-07",
+    "language": "Rust",
+    "html_description": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes."
+  },
+  {
+    "full_name": "QwinkleTee/fastsh",
+    "name": "fastsh",
+    "stars": "2,038",
+    "created": "2026-12-06",
+    "language": "Rust",
+    "html_description": "Fast native Windows 10/11 command runner, smart web distiller, and MCP server in a standalone Rust .exe"
+  },
+  {
+    "full_name": "anomalyco/tear",
+    "name": "tear",
+    "stars": "1,633",
+    "created": "2026-12-10",
+    "language": "TypeScript",
+    "html_description": "Deterministic simulation and model-based testing. Verify your code."
+  },
+  {
+    "full_name": "shengshu-ai/Vidu-S3",
+    "name": "Vidu-S3",
+    "stars": "1,501",
+    "created": "2026-12-07",
+    "language": "Python",
+    "html_description": "The open-source repository for Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming."
+  },
+  {
+    "full_name": "facebookresearch/universal-brain",
+    "name": "universal-brain",
+    "stars": "1,461",
+    "created": "2026-12-09",
+    "language": "Jupyter Notebook",
+    "html_description": "Universal Brain Model: a single foundation model for EEG, MEG, iEEG, fMRI and fNIRS"
+  },
+  {
+    "full_name": "Aditya1404Sal/wasmdroid",
+    "name": "wasmdroid",
+    "stars": "1,442",
+    "created": "2026-12-06",
+    "language": "JavaScript",
+    "html_description": "📱 Android 17 (LineageOS 24) running entirely in a browser tab, on a real Linux kernel compiled to WebAssembly. No install, no cloud phone: open the page, drop in an APK, and it runs."
+  },
+  {
+    "full_name": "liebridunin1973/meshmuse",
+    "name": "meshmuse",
+    "stars": "1,436",
+    "created": "2026-12-07",
+    "language": "",
+    "html_description": "AI assistant and MCP bridge for Blender: chat with a local or cloud model that builds objects, materials and lights in your scene, and let external AI clients connect."
+  },
+  {
+    "full_name": "ACE-Music/ACE-Music-V1-Flash",
+    "name": "ACE-Music-V1-Flash",
+    "stars": "1,145",
+    "created": "2026-12-11",
+    "language": "Python",
+    "html_description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++."
+  }
+]

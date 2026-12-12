@@ -31,5 +31,16 @@
   "solv4626/steam-achievement-manager-windows": "Same wave of near-identical Windows tool repos",
   "qianyiai/KuroCat": "Desktop app distributed mainly through download mirrors; not suited to a safe first test",
   "Lemxy/WinRust": "Replaces the Windows shell with an unsigned exe; too risky to suggest as a first test",
-  "Reukix/Reloc": "Simulates device location; dual-use, not recommending a first test"
+  "Reukix/Reloc": "Simulates device location; dual-use, not recommending a first test",
+  "larpcity/larp": "Fork of a console game compatibility layer (VIctory family); not recommending a first test",
+  "skuza-oss/vodka": "Fork of a console game compatibility layer (VIctory family); not recommending a first test",
+  "mxhm11cr/WSM": "Runs macOS apps on Windows through a virtualized macOS runtime; Apple licensing risk, no safe first test",
+  "anshpay/simbox": "Runs Apple simulators and macOS on non-Apple hardware; its README flags Apple license limits",
+  "atomsprout/vphone-windows": "Runs a virtual iPhone with Apple firmware on Windows; Apple licensing risk",
+  "tiann/iDroid": "Runs iOS on Android using firmware downloaded from Apple servers; Apple licensing risk, no safe first test",
+  "RitOnchain/awesome-claude-trading": "Link list that asks readers to star and follow for new resources; promotional pattern",
+  "RitOnchain/awesome-free-ai-apis": "Link list that asks readers to star and follow for new resources; promotional pattern",
+  "51bodila/all-uncensored-ai": "Pipe-to-shell installer for uncensored models, from an account with a promotional pattern",
+  "paipiange/uncensored-nsfw-ai-zh": "Directory of uncensored NSFW AI tools; not suitable for the magazine",
+  "Futureppo/fuck_baidunetdisk": "Installs a local CA certificate and edits proxy settings to bypass a commercial client's download limits; risky first test"
 }
