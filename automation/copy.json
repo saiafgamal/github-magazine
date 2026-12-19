@@ -2117,5 +2117,89 @@
     "description": "An open collection of machine-checked Lean 4 formalizations of mathematics and computer science papers, built on PaperLib, a shared library of definitions and theorems that extends Mathlib.",
     "first_test": "Clone it in a scratch directory and install Lean through elan. Build one paper's formalization and check that it compiles without errors.",
     "source_issue": "2026-12-05"
+  },
+  "walidboulanouar/freefall": {
+    "name": "freefall",
+    "category": "Agent Ops",
+    "description": "A voice and screen agent for macOS, with Windows and Linux in preview. It streams your screen and voice to a model of your choice, including a local one, and clicks or types on your behalf.",
+    "first_test": "Clone it in a scratch directory and run make demo, the scripted dry run that needs no key. Then run make doctor and read which checks pass.",
+    "source_issue": "2026-12-19"
+  },
+  "anthropics/rattle": {
+    "name": "rattle",
+    "category": "Code Intelligence",
+    "description": "A research preview of a Rust-like, dependently typed language aimed at verified programs, with a compiler, the AnTT proof checker and an x86 processor model. Not maintained or security audited.",
+    "first_test": "Read the repository README and the language guide in a scratch clone. Build the compiler from source as documented and compile one example, without using it for anything that matters.",
+    "source_issue": "2026-12-19"
+  },
+  "saadkamal/opensky": {
+    "name": "opensky",
+    "category": "Agent Ops",
+    "description": "A desktop agent for macOS, Windows and Linux that you control by voice or text. It can open apps, point at controls, click and type, using ChatGPT, an API key or a local model.",
+    "first_test": "Install it and choose Decide later in setup, with no account or key. Type label Hello and then open downloads, and confirm both commands run locally.",
+    "source_issue": "2026-12-19"
+  },
+  "jonathanmuller/NoModem": {
+    "name": "NoModem",
+    "category": "Infrastructure",
+    "description": "Firmware that turns an ESP32-S3 Wi-Fi radio into a software-defined LTE phone. It includes a receive-only cell scanner and keeps transmission off by default.",
+    "first_test": "With an ESP32-S3 board, build and flash only the cell_scan app, which only receives. Run the selftest command and confirm it passes. Do not enable transmission.",
+    "source_issue": "2026-12-19"
+  },
+  "azakhary/humanoit": {
+    "name": "humanoit",
+    "category": "Creative Systems",
+    "description": "An open-source 3D character editor that runs in the browser. It covers body and face sculpting, strand-based hair, garment design and animation, with GLB and OBJ export.",
+    "first_test": "Use Node.js 22.12 or newer. Run npm ci and npm run dev in a scratch clone, open localhost:5848/editor, start a Petite project and change the height.",
+    "source_issue": "2026-12-19"
+  },
+  "lymvista/DeskDive": {
+    "name": "DeskDive",
+    "category": "Agent Ops",
+    "description": "A native Rust desktop-control tool for Linux, macOS and Windows, shipped as one small binary. It lets coding agents drive the desktop through MCP and asks for local confirmation.",
+    "first_test": "Download a release binary and check it against the published SHA256SUMS. Then run deskdive doctor --json and read which checks pass, without connecting any agent.",
+    "source_issue": "2026-12-19"
+  },
+  "nexu-io/opentv": {
+    "name": "opentv",
+    "category": "Creative Systems",
+    "description": "An open-source studio for making short dramas and motion comics on a canvas. It connects to local coding agents through MCP and bundles skills for directing and editing video.",
+    "first_test": "Clone it in a scratch directory with Node.js 22.19 or newer and FFmpeg. Run npm install and npm run build, and confirm the build finishes without errors.",
+    "source_issue": "2026-12-19"
+  },
+  "cayden970207/nb3-pixel-character-craft": {
+    "name": "nb3-pixel-character-craft",
+    "category": "Creative Systems",
+    "description": "An agent skill for making 2D game character sprites in pixel art. It supplies CC0 mannequin sheets, style starters, a grid extractor and a sheet assembler for game engines.",
+    "first_test": "Clone it in a scratch directory and open viewer/index.html in a browser. Look through the bundled starters and mannequin sheets, with no image generation account needed.",
+    "source_issue": "2026-12-19"
+  },
+  "TiElixir/blender-anything": {
+    "name": "blender-anything",
+    "category": "Creative Systems",
+    "description": "An agent skill with Python scripts that rebuilds a filmed place in Blender at real scale. It solves the camera path, matches the light and labels each object as measured, estimated or guessed.",
+    "first_test": "Install Blender 5, ffmpeg and Python 3.10 or newer. Clone the repository and ask your agent to rebuild examples/courtyard/clip.mp4, then check that the scene opens in Blender.",
+    "source_issue": "2026-12-19"
+  },
+  "web-casa/divemakeup": {
+    "name": "divemakeup",
+    "category": "Agent Ops",
+    "description": "A Go desktop companion for macOS, Windows and Linux that annotates the screen and takes voice requests. It is read-only by default, works with your own model keys and exposes MCP.",
+    "first_test": "Download a release and verify its checksum. Open it with no model key and confirm it starts in its read-only default mode, without enabling any write permission.",
+    "source_issue": "2026-12-19"
+  },
+  "MURAD135/AgeBloom": {
+    "name": "AgeBloom",
+    "category": "Productivity",
+    "description": "A browser-based age calculator with a live elapsed counter, birthday countdown and milestones. It shows dates in four calendars and offers five languages, and runs locally with no build step.",
+    "first_test": "Download the ZIP, extract it and open index.html in a browser. Choose the example date and confirm that the age and birthday countdown appear.",
+    "source_issue": "2026-12-19"
+  },
+  "xzx34/PaperDraw": {
+    "name": "PaperDraw",
+    "category": "Data & Research",
+    "description": "A harness that lets agents such as Claude Code and Codex draw the figures and tables of LaTeX research papers. Several artists draw each figure, and the author picks one and requests revisions.",
+    "first_test": "Clone it in a scratch directory and read INSTALL.md and the reference figures. Check the interface it would configure before letting any agent run it on a paper.",
+    "source_issue": "2026-12-19"
   }
 }
