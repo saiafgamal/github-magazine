@@ -1,0 +1,98 @@
+[
+  {
+    "full_name": "yetone/alma",
+    "name": "alma",
+    "stars": "6,097",
+    "created": "2026-12-24",
+    "language": "Go",
+    "html_description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android"
+  },
+  {
+    "full_name": "fursonek/smooth",
+    "name": "smooth",
+    "stars": "5,748",
+    "created": "2026-12-24",
+    "language": "Rust",
+    "html_description": "A bar, home panel, Start and window switcher for Windows 11, written in Rust"
+  },
+  {
+    "full_name": "21ar/open-ui",
+    "name": "open-ui",
+    "stars": "4,926",
+    "created": "2026-12-21",
+    "language": "Python",
+    "html_description": "A curated collection of real-world UI interactions, motion patterns, and design guides for designers and developers."
+  },
+  {
+    "full_name": "anomalyco/bloodshot",
+    "name": "bloodshot",
+    "stars": "2,480",
+    "created": "2026-12-25",
+    "language": "C",
+    "html_description": "A code-first film studio written in Blood"
+  },
+  {
+    "full_name": "context-dot-dev/blood-browser",
+    "name": "blood-browser",
+    "stars": "1,774",
+    "created": "2026-12-25",
+    "language": "JavaScript",
+    "html_description": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file"
+  },
+  {
+    "full_name": "adaptyteam/paywall-expert",
+    "name": "paywall-expert",
+    "stars": "1,214",
+    "created": "2026-12-24",
+    "language": "Python",
+    "html_description": "Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it."
+  },
+  {
+    "full_name": "Symbolia-Assurance/hybrid-cls-v2",
+    "name": "hybrid-cls-v2",
+    "stars": "1,025",
+    "created": "2026-12-25",
+    "language": "Python",
+    "html_description": "Efficient KV-Cache & Fast-Weight Prefill for coding and language"
+  },
+  {
+    "full_name": "Sujalx77/Rustyrar",
+    "name": "Rustyrar",
+    "stars": "978",
+    "created": "2026-12-20",
+    "language": "Rust",
+    "html_description": "Fast, memory-safe, multi-threaded desktop archive manager built in Rust and Tauri v2"
+  },
+  {
+    "full_name": "taehnkim/webxtract",
+    "name": "webxtract",
+    "stars": "956",
+    "created": "2026-12-21",
+    "language": "JavaScript",
+    "html_description": "99KB ML model for extracting fields from HTML"
+  },
+  {
+    "full_name": "cihataykas/talktofit-3d-exercises",
+    "name": "talktofit-3d-exercises",
+    "stars": "945",
+    "created": "2026-12-23",
+    "language": "Python",
+    "html_description": "680 exercises in 3D on a male and a female body, with players for the web, iPhone and Android."
+  },
+  {
+    "full_name": "erfanzar/inferrax",
+    "name": "inferrax",
+    "stars": "840",
+    "created": "2026-12-22",
+    "language": "Rust",
+    "html_description": "Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon — runs 95B MoE models in ~23 GiB RAM"
+  },
+  {
+    "full_name": "ConnorAILaurent/PawMuse",
+    "name": "PawMuse",
+    "stars": "801",
+    "created": "2026-12-22",
+    "language": "",
+    "html_description": "🐾 PawMuse (爪语) — 3D/2D 活体键鼠同步 AI 伴宠（Yamaha C5 四手联弹 · AI 晨晚报 · 4席云端合租 · 实宠照 0.1s 变 3D）| Live 3D Desktop AI Pet for macOS, Windows & Web"
+  }
+]

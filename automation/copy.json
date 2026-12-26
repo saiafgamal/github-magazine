@@ -2201,5 +2201,89 @@
     "description": "A harness that lets agents such as Claude Code and Codex draw the figures and tables of LaTeX research papers. Several artists draw each figure, and the author picks one and requests revisions.",
     "first_test": "Clone it in a scratch directory and read INSTALL.md and the reference figures. Check the interface it would configure before letting any agent run it on a paper.",
     "source_issue": "2026-12-19"
+  },
+  "yetone/alma": {
+    "name": "alma",
+    "category": "Agent Ops",
+    "description": "The GUI client for herdr on macOS, Windows, Linux, iPhone and Android. It shows Claude Code, Codex and pi agents as chats, flags which needs input, and has its own agent with skills, MCP and a browser.",
+    "first_test": "Read the docs at the project site before installing anything. Then install on a spare machine, connect no agents, and confirm the app opens and lists no sessions.",
+    "source_issue": "2026-12-26"
+  },
+  "fursonek/smooth": {
+    "name": "Smooth",
+    "category": "Productivity",
+    "description": "A Rust shell for Windows 11 with a floating bar of glass islands, a home panel, a Start menu and a window switcher. One pill expands to show music, messages and volume.",
+    "first_test": "Read the README and changelog, then try the release in a Windows 11 virtual machine. Confirm the bar appears and that you can close it and return to the normal taskbar.",
+    "source_issue": "2026-12-26"
+  },
+  "21ar/open-ui": {
+    "name": "Open UI",
+    "category": "Creative Systems",
+    "description": "A library of 2,400+ recorded UI interactions from 500+ apps, each with a DESIGN.md guide. It is meant for designers and AI agents adapting a pattern to their own components.",
+    "first_test": "Open the gallery in a browser and pick one interaction. Read its DESIGN.md and check that it names the trigger, what stays anchored and how the motion settles.",
+    "source_issue": "2026-12-26"
+  },
+  "anomalyco/bloodshot": {
+    "name": "Bloodshot",
+    "category": "Creative Systems",
+    "description": "A code-first film studio written in the Blood language. It combines 3D modeling, path tracing, compositing, editing and sound in one codebase and compiles each film to a single native binary.",
+    "first_test": "Read the install script before running it. Then follow the first-film guide in a scratch directory and render a single frame, checking that the output file exists.",
+    "source_issue": "2026-12-26"
+  },
+  "context-dot-dev/blood-browser": {
+    "name": "blood-browser",
+    "category": "Data & Research",
+    "description": "A headless browser written from scratch in the Blood language, shipped as one 26 MB file. It outputs HTML, Markdown and screenshots, and supports Playwright, Puppeteer, Selenium and MCP.",
+    "first_test": "Review the install script first, then install it. Run the html command against example.com and confirm that the page source comes back.",
+    "source_issue": "2026-12-26"
+  },
+  "adaptyteam/paywall-expert": {
+    "name": "Paywall Expert",
+    "category": "Business Tools",
+    "description": "A Claude Code skill for subscription app paywall and pricing decisions. It returns ship, hold or roll back for an A/B test, with the net revenue figures from a bundled calculator.",
+    "first_test": "Install it in a scratch project. Feed it the example price test from the README and check that its figures match the bundled calculator.",
+    "source_issue": "2026-12-26"
+  },
+  "Symbolia-Assurance/hybrid-cls-v2": {
+    "name": "Hybrid CLS-v2",
+    "category": "Data & Research",
+    "description": "A PyTorch library, with an optional pure-Rust part, that compresses long LLM context into a fixed-size state instead of a growing KV cache. It returns an overflow signal when recall exceeds capacity.",
+    "first_test": "Read the paper PDF and the license, which is non-commercial. Then install in a scratch virtual environment and import the package without loading any model.",
+    "source_issue": "2026-12-26"
+  },
+  "Sujalx77/Rustyrar": {
+    "name": "RustyRAR",
+    "category": "Productivity",
+    "description": "A multi-threaded desktop archive manager for Windows and Linux, built with Rust and Tauri v2. It browses archives with compression ratios and scope filters, and ships as an installer or portable bundle.",
+    "first_test": "Use the portable bundle on a Windows machine or build the Linux app. Create a ZIP of a few dummy files, open it and confirm the listing matches.",
+    "source_issue": "2026-12-26"
+  },
+  "taehnkim/webxtract": {
+    "name": "webxtract",
+    "category": "Data & Research",
+    "description": "A JavaScript library that extracts article metadata, text and Markdown from raw HTML using a small ML model. It has no runtime dependencies and ships Node and browser bundles under 100 KB gzipped.",
+    "first_test": "Try the live demo with a saved article page. Then install the npm package in a scratch folder and extract the title and text from one local HTML file.",
+    "source_issue": "2026-12-26"
+  },
+  "cihataykas/talktofit-3d-exercises": {
+    "name": "TalktoFit 3D Exercises",
+    "category": "Creative Systems",
+    "description": "A set of 680 exercises as small motion files, drawn live in 3D on a male or female body. It has players for the web, iPhone and Android, and shows correct form beside common mistakes.",
+    "first_test": "Open the browser demo. Pick the bench press, slow it down, and compare the correct form with one of the common mistakes.",
+    "source_issue": "2026-12-26"
+  },
+  "erfanzar/inferrax": {
+    "name": "Inferrax",
+    "category": "Infrastructure",
+    "description": "A Rust and Metal inference engine and OpenAI/Anthropic-compatible server for Apple Silicon. It reads MLX SafeTensors and Hugging Face repos directly, with no Python or llama.cpp dependency.",
+    "first_test": "Read the Apple Silicon requirements and BENCHMARKS.md first. On a Mac, run cargo build --release --locked in a scratch clone and confirm the binary prints its help text.",
+    "source_issue": "2026-12-26"
+  },
+  "ConnorAILaurent/PawMuse": {
+    "name": "PawMuse",
+    "category": "Creative Systems",
+    "description": "A 3D desktop pet for macOS, Windows and the web that follows the mouse and plays piano with you. It also offers AI morning and evening briefings, and can turn a pet photo into a 3D model.",
+    "first_test": "Open the browser version rather than installing the desktop app. Move the mouse over the page and confirm the pet follows it. Read the privacy page before enabling any AI feature.",
+    "source_issue": "2026-12-26"
   }
 }

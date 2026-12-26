@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub Trending Weekly - December 26, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@160..700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0d0d0d;color:#f4f1eb}body{font-family:'Readex Pro',sans-serif}a{color:inherit;text-decoration-color:currentColor;text-underline-offset:.18em}.magazine{display:flex;width:1400vw;height:100vh;transition:transform .6s cubic-bezier(.76,0,.24,1)}.page{position:relative;width:100vw;height:100vh;flex:0 0 100vw;padding:7vh 7vw 10vh;overflow:hidden}.cover,.back{display:flex;flex-direction:column;justify-content:space-between;background:#0d0d0d;color:#f4f1eb}.cover-kicker,.cover-date,.cover-issue,.back-meta,.category,.repo-meta,.weekly-gain,.callout-title{font-family:'Readex Pro',sans-serif;text-transform:uppercase;letter-spacing:.14em}.cover-kicker{font-size:max(12px,1vw);opacity:.55}.cover-title{font-family:'Readex Pro',sans-serif;font-size:max(48px,8.5vw);font-weight:900;line-height:.9;max-width:11ch}.cover-subtitle{font-size:max(20px,2.2vw);line-height:1.2;max-width:28ch;opacity:.82}.cover-date{font-size:max(13px,1.1vw);opacity:.5}.cover-issue{font-size:max(12px,.9vw);opacity:.45;margin-top:2vh}.repo-page{display:grid;grid-template-columns:55fr 45fr;gap:5vw;align-items:center}.repo-page.light{background:#f4f1eb;color:#111}.repo-page.dark{background:#111;color:#f4f1eb}.repo-left,.repo-right{position:relative;z-index:1}.rank{position:absolute;z-index:-1;top:-15vh;left:-4vw;font-family:'Readex Pro',sans-serif;font-size:33vw;font-weight:900;line-height:1;opacity:.07}.category{font-size:max(12px,1vw);font-weight:600;opacity:.58;margin-bottom:3vh}.repo-headline{font-family:'Readex Pro',sans-serif;font-size:max(34px,5.2vw);font-weight:900;line-height:1.02;margin:0 0 3vh;letter-spacing:0}.repo-path{font-family:'Readex Pro',sans-serif;font-size:max(14px,1.12vw);margin:0 0 3vh;overflow-wrap:anywhere}.repo-description{font-size:max(18px,1.5vw);line-height:1.34;max-width:48ch;margin:0;opacity:.86}.star-count{font-family:'Readex Pro',sans-serif;font-size:max(58px,7vw);font-weight:900;line-height:.9;margin-bottom:2vh}.repo-meta,.weekly-gain{font-size:max(12px,1vw);opacity:.62;margin-bottom:2vh}.weekly-gain{font-weight:600}.callout{margin-top:5vh;border-left:4px solid currentColor;padding:2.4vh 0 2.4vh 2vw;background:rgba(127,127,127,.08)}.callout-title{font-size:max(12px,.92vw);font-weight:600;margin:0 0 1.6vh;opacity:.7}.callout-text{font-size:max(17px,1.35vw);line-height:1.34;margin:0;opacity:.86;max-width:32ch}.back-title{font-family:'Readex Pro',sans-serif;font-size:max(44px,7.2vw);font-weight:900;line-height:.95;max-width:10ch}.back-meta{font-size:max(12px,1vw);opacity:.55;line-height:1.7;max-width:70ch}.dots{position:fixed;left:50%;bottom:2.5vh;transform:translateX(-50%);display:flex;gap:.55vw;z-index:10}.dot{width:.55vw;height:.55vw;min-width:7px;min-height:7px;border-radius:50%;border:1px solid currentColor;background:transparent;color:#777;opacity:.45;cursor:pointer}.dot.active{background:currentColor;opacity:.9}.repo-left,.repo-right{min-width:0}.repo-headline{overflow-wrap:anywhere}@media(max-width:760px){.page{padding:5vh 7vw 10vh}.repo-page{grid-template-columns:minmax(0,1fr);gap:4vh;align-content:center}.repo-headline{font-size:max(31px,11vw)}.repo-description{font-size:18px}.star-count{font-size:max(48px,16vw)}.callout{margin-top:2vh;padding-left:4vw}.cover-title{font-size:max(48px,17vw)}.cover-subtitle{font-size:20px}.dots{gap:6px}.dot{width:7px;height:7px}}
+</style>
+<style id="magazine-cover-fit">
+/* Size covers against both viewport dimensions, reserving navigation space. */
+.cover {
+  height: 100dvh;
+  min-height: 100dvh;
+  padding: clamp(18px, 5dvh, 56px) 7vw clamp(48px, 9dvh, 96px);
+  gap: clamp(16px, 3dvh, 32px);
+  overflow: hidden;
+}
+.cover > div { flex-shrink: 0; min-width: 0; }
+.cover .cover-title, .cover .cover__title {
+  font-size: clamp(32px, min(7vw, 12dvh), 112px);
+  line-height: 1;
+  max-width: 14ch;
+  margin: clamp(16px, 4dvh, 40px) 0 0;
+  overflow-wrap: normal;
+}
+.cover .cover-subtitle, .cover .cover__subtitle {
+  font-size: clamp(16px, min(1.6vw, 2.8dvh), 26px);
+  line-height: 1.3;
+  max-width: 44ch;
+  margin: 0 0 clamp(12px, 2dvh, 22px);
+}
+.cover .cover-kicker, .cover .cover-date, .cover .cover-issue,
+.cover .cover__meta, .cover .cover__date, .cover .cover__issue {
+  font-size: clamp(11px, min(.9vw, 2dvh), 16px);
+  line-height: 1.5;
+}
+.cover .cover-issue { margin-top: clamp(6px, 1dvh, 12px); }
+.cover .cover__title { margin-bottom: clamp(16px, 3dvh, 32px); }
+.cover .cover__meta, .cover .cover__issue { top: 5dvh; }
+@media (max-width: 760px) {
+  .cover .cover-title, .cover .cover__title {
+    font-size: clamp(28px, min(13vw, 10dvh), 72px);
+    max-width: 100%;
+  }
+  .cover .cover-subtitle, .cover .cover__subtitle { max-width: 100%; }
+}
+@media (max-height: 450px) and (min-width: 761px) {
+  .cover { gap: 12px; padding-top: 16px; padding-bottom: 42px; }
+  .cover .cover-title, .cover .cover__title {
+    font-size: min(6vw, 10dvh);
+    max-width: 22ch;
+    margin-top: 12px;
+  }
+  .cover .cover-subtitle, .cover .cover__subtitle {
+    font-size: 14px;
+    max-width: 64ch;
+    margin-bottom: 8px;
+  }
+}
+</style>
+</head>
+<body>
+<main class="magazine" id="magazine">
+<section class="page cover">
+  <div>
+    <div class="cover-kicker">GitHub Trending Weekly</div>
+    <h1 class="cover-title">GitHub Repo Briefing</h1>
+  </div>
+  <div>
+    <div class="cover-subtitle">Twelve new repositories of the week, summarized by what they do and how to test them</div>
+    <div class="cover-date">December 26, 2026</div>
+    <div class="cover-issue">Issue 36</div>
+  </div>
+</section>
+<section class="page repo-page light">
+  <div class="repo-left">
+    <div class="rank">01</div>
+    <div class="category">Agent Ops</div>
+    <h2 class="repo-headline">alma</h2>
+    <p class="repo-path"><a href="https://github.com/yetone/alma" target="_blank" rel="noopener">yetone/alma</a></p>
+    <p class="repo-description">The GUI client for herdr on macOS, Windows, Linux, iPhone and Android. It shows Claude Code, Codex and pi agents as chats, flags which needs input, and has its own agent with skills, MCP and a browser.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">6,097</div>
+    <div class="repo-meta">Stars total / Go</div>
+    <div class="weekly-gain">Created Dec 24, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Read the docs at the project site before installing anything. Then install on a spare machine, connect no agents, and confirm the app opens and lists no sessions.</p>
+    </div>
+  </div>
+</section><section class="page repo-page dark">
+  <div class="repo-left">
+    <div class="rank">02</div>
+    <div class="category">Productivity</div>
+    <h2 class="repo-headline">smooth</h2>
+    <p class="repo-path"><a href="https://github.com/fursonek/smooth" target="_blank" rel="noopener">fursonek/smooth</a></p>
+    <p class="repo-description">A Rust shell for Windows 11 with a floating bar of glass islands, a home panel, a Start menu and a window switcher. One pill expands to show music, messages and volume.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">5,748</div>
+    <div class="repo-meta">Stars total / Rust</div>
+    <div class="weekly-gain">Created Dec 24, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Read the README and changelog, then try the release in a Windows 11 virtual machine. Confirm the bar appears and that you can close it and return to the normal taskbar.</p>
+    </div>
+  </div>
+</section><section class="page repo-page light">
+  <div class="repo-left">
+    <div class="rank">03</div>
+    <div class="category">Creative Systems</div>
+    <h2 class="repo-headline">open-ui</h2>
+    <p class="repo-path"><a href="https://github.com/21ar/open-ui" target="_blank" rel="noopener">21ar/open-ui</a></p>
+    <p class="repo-description">A library of 2,400+ recorded UI interactions from 500+ apps, each with a DESIGN.md guide. It is meant for designers and AI agents adapting a pattern to their own components.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">4,926</div>
+    <div class="repo-meta">Stars total / Python</div>
+    <div class="weekly-gain">Created Dec 21, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Open the gallery in a browser and pick one interaction. Read its DESIGN.md and check that it names the trigger, what stays anchored and how the motion settles.</p>
+    </div>
+  </div>
+</section><section class="page repo-page dark">
+  <div class="repo-left">
+    <div class="rank">04</div>
+    <div class="category">Creative Systems</div>
+    <h2 class="repo-headline">bloodshot</h2>
+    <p class="repo-path"><a href="https://github.com/anomalyco/bloodshot" target="_blank" rel="noopener">anomalyco/bloodshot</a></p>
+    <p class="repo-description">A code-first film studio written in the Blood language. It combines 3D modeling, path tracing, compositing, editing and sound in one codebase and compiles each film to a single native binary.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">2,480</div>
+    <div class="repo-meta">Stars total / C</div>
+    <div class="weekly-gain">Created Dec 25, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Read the install script before running it. Then follow the first-film guide in a scratch directory and render a single frame, checking that the output file exists.</p>
+    </div>
+  </div>
+</section><section class="page repo-page light">
+  <div class="repo-left">
+    <div class="rank">05</div>
+    <div class="category">Data &amp; Research</div>
+    <h2 class="repo-headline">blood-browser</h2>
+    <p class="repo-path"><a href="https://github.com/context-dot-dev/blood-browser" target="_blank" rel="noopener">context-dot-dev/blood-browser</a></p>
+    <p class="repo-description">A headless browser written from scratch in the Blood language, shipped as one 26 MB file. It outputs HTML, Markdown and screenshots, and supports Playwright, Puppeteer, Selenium and MCP.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">1,774</div>
+    <div class="repo-meta">Stars total / JavaScript</div>
+    <div class="weekly-gain">Created Dec 25, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Review the install script first, then install it. Run the html command against example.com and confirm that the page source comes back.</p>
+    </div>
+  </div>
+</section><section class="page repo-page dark">
+  <div class="repo-left">
+    <div class="rank">06</div>
+    <div class="category">Business Tools</div>
+    <h2 class="repo-headline">paywall-expert</h2>
+    <p class="repo-path"><a href="https://github.com/adaptyteam/paywall-expert" target="_blank" rel="noopener">adaptyteam/paywall-expert</a></p>
+    <p class="repo-description">A Claude Code skill for subscription app paywall and pricing decisions. It returns ship, hold or roll back for an A/B test, with the net revenue figures from a bundled calculator.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">1,214</div>
+    <div class="repo-meta">Stars total / Python</div>
+    <div class="weekly-gain">Created Dec 24, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Install it in a scratch project. Feed it the example price test from the README and check that its figures match the bundled calculator.</p>
+    </div>
+  </div>
+</section><section class="page repo-page light">
+  <div class="repo-left">
+    <div class="rank">07</div>
+    <div class="category">Data &amp; Research</div>
+    <h2 class="repo-headline">hybrid-cls-v2</h2>
+    <p class="repo-path"><a href="https://github.com/Symbolia-Assurance/hybrid-cls-v2" target="_blank" rel="noopener">Symbolia-Assurance/hybrid-cls-v2</a></p>
+    <p class="repo-description">A PyTorch library, with an optional pure-Rust part, that compresses long LLM context into a fixed-size state instead of a growing KV cache. It returns an overflow signal when recall exceeds capacity.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">1,025</div>
+    <div class="repo-meta">Stars total / Python</div>
+    <div class="weekly-gain">Created Dec 25, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Read the paper PDF and the license, which is non-commercial. Then install in a scratch virtual environment and import the package without loading any model.</p>
+    </div>
+  </div>
+</section><section class="page repo-page dark">
+  <div class="repo-left">
+    <div class="rank">08</div>
+    <div class="category">Productivity</div>
+    <h2 class="repo-headline">Rustyrar</h2>
+    <p class="repo-path"><a href="https://github.com/Sujalx77/Rustyrar" target="_blank" rel="noopener">Sujalx77/Rustyrar</a></p>
+    <p class="repo-description">A multi-threaded desktop archive manager for Windows and Linux, built with Rust and Tauri v2. It browses archives with compression ratios and scope filters, and ships as an installer or portable bundle.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">978</div>
+    <div class="repo-meta">Stars total / Rust</div>
+    <div class="weekly-gain">Created Dec 20, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Use the portable bundle on a Windows machine or build the Linux app. Create a ZIP of a few dummy files, open it and confirm the listing matches.</p>
+    </div>
+  </div>
+</section><section class="page repo-page light">
+  <div class="repo-left">
+    <div class="rank">09</div>
+    <div class="category">Data &amp; Research</div>
+    <h2 class="repo-headline">webxtract</h2>
+    <p class="repo-path"><a href="https://github.com/taehnkim/webxtract" target="_blank" rel="noopener">taehnkim/webxtract</a></p>
+    <p class="repo-description">A JavaScript library that extracts article metadata, text and Markdown from raw HTML using a small ML model. It has no runtime dependencies and ships Node and browser bundles under 100 KB gzipped.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">956</div>
+    <div class="repo-meta">Stars total / JavaScript</div>
+    <div class="weekly-gain">Created Dec 21, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Try the live demo with a saved article page. Then install the npm package in a scratch folder and extract the title and text from one local HTML file.</p>
+    </div>
+  </div>
+</section><section class="page repo-page dark">
+  <div class="repo-left">
+    <div class="rank">10</div>
+    <div class="category">Creative Systems</div>
+    <h2 class="repo-headline">talktofit-3d-exercises</h2>
+    <p class="repo-path"><a href="https://github.com/cihataykas/talktofit-3d-exercises" target="_blank" rel="noopener">cihataykas/talktofit-3d-exercises</a></p>
+    <p class="repo-description">A set of 680 exercises as small motion files, drawn live in 3D on a male or female body. It has players for the web, iPhone and Android, and shows correct form beside common mistakes.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">945</div>
+    <div class="repo-meta">Stars total / Python</div>
+    <div class="weekly-gain">Created Dec 23, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Open the browser demo. Pick the bench press, slow it down, and compare the correct form with one of the common mistakes.</p>
+    </div>
+  </div>
+</section><section class="page repo-page light">
+  <div class="repo-left">
+    <div class="rank">11</div>
+    <div class="category">Infrastructure</div>
+    <h2 class="repo-headline">inferrax</h2>
+    <p class="repo-path"><a href="https://github.com/erfanzar/inferrax" target="_blank" rel="noopener">erfanzar/inferrax</a></p>
+    <p class="repo-description">A Rust and Metal inference engine and OpenAI/Anthropic-compatible server for Apple Silicon. It reads MLX SafeTensors and Hugging Face repos directly, with no Python or llama.cpp dependency.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">840</div>
+    <div class="repo-meta">Stars total / Rust</div>
+    <div class="weekly-gain">Created Dec 22, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Read the Apple Silicon requirements and BENCHMARKS.md first. On a Mac, run cargo build --release --locked in a scratch clone and confirm the binary prints its help text.</p>
+    </div>
+  </div>
+</section><section class="page repo-page dark">
+  <div class="repo-left">
+    <div class="rank">12</div>
+    <div class="category">Creative Systems</div>
+    <h2 class="repo-headline">PawMuse</h2>
+    <p class="repo-path"><a href="https://github.com/ConnorAILaurent/PawMuse" target="_blank" rel="noopener">ConnorAILaurent/PawMuse</a></p>
+    <p class="repo-description">A 3D desktop pet for macOS, Windows and the web that follows the mouse and plays piano with you. It also offers AI morning and evening briefings, and can turn a pet photo into a 3D model.</p>
+  </div>
+  <div class="repo-right">
+    <div class="star-count">801</div>
+    <div class="repo-meta">Stars total / No primary language</div>
+    <div class="weekly-gain">Created Dec 22, 2026</div>
+    <div class="callout">
+      <p class="callout-title">A first test</p>
+      <p class="callout-text">Open the browser version rather than installing the desktop app. Move the mouse over the page and confirm the pet follows it. Read the privacy page before enabling any AI feature.</p>
+    </div>
+  </div>
+</section>
+<section class="page back">
+  <div class="cover-kicker">End of Issue</div>
+  <div class="back-title">Check the links. Test one repo.</div>
+  <div class="back-meta">GitHub Trending Weekly / Issue 36<br>Generated by Claude from the GitHub search API: repositories created in the week ending December 26, 2026, ranked by stars at publication</div>
+</section>
+</main>
+<div class="dots" id="dots"></div>
+<script>
+const magazine = document.getElementById('magazine');
+const total = magazine.children.length;
+const dots = document.getElementById('dots');
+let current = 0;
+let lastWheel = 0;
+for (let i = 0; i < total; i++) {
+  const dot = document.createElement('button');
+  dot.className = 'dot';
+  dot.type = 'button';
+  dot.setAttribute('aria-label', `Go to page ${i + 1}`);
+  dot.addEventListener('click', () => go(i));
+  dots.appendChild(dot);
+}
+function go(index) {
+  current = Math.max(0, Math.min(total - 1, index));
+  magazine.style.transform = `translateX(-${current * 100}vw)`;
+  [...dots.children].forEach((dot, i) => dot.classList.toggle('active', i === current));
+}
+document.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight') go(current + 1);
+  if (event.key === 'ArrowLeft') go(current - 1);
+});
+document.addEventListener('wheel', event => {
+  const now = Date.now();
+  if (now - lastWheel < 700) return;
+  if (Math.abs(event.deltaY) < 10 && Math.abs(event.deltaX) < 10) return;
+  lastWheel = now;
+  go(current + (event.deltaY > 0 || event.deltaX > 0 ? 1 : -1));
+}, { passive: true });
+let touchStart = null;
+document.addEventListener('touchstart', event => {
+  touchStart = event.changedTouches[0].clientX;
+}, { passive: true });
+document.addEventListener('touchend', event => {
+  if (touchStart === null) return;
+  const delta = touchStart - event.changedTouches[0].clientX;
+  if (Math.abs(delta) > 50) go(current + (delta > 0 ? 1 : -1));
+  touchStart = null;
+}, { passive: true });
+go(0);
+</script>
+</body>
+</html>

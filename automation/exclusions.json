@@ -48,5 +48,14 @@
   "yushu-ing/MacOverseas": "Tool to bypass Apple regional restrictions and hardware region codes; not recommending a first test",
   "SirilLM/siri-llm": "Requires MITM proxy and trusting a custom certificate to intercept Siri traffic; risky first test",
   "heartchameleonneedle/Lossless-Scaling-2026": "Download lure: obfuscated link and run-an-unsigned-setup instructions in the README; risky first test",
-  "IA-pour-adultes/ai-best-video-tool": "Spam: empty README, description advertises a shortened link for adult AI content"
+  "IA-pour-adultes/ai-best-video-tool": "Spam: empty README, description advertises a shortened link for adult AI content",
+  "arezoumarita2-spec/ai-image-video-generators-no-filter": "Affiliate directory promotion built around a 'no filter' label; no software to test",
+  "vunokfertoas/codex-jailbreak": "Jailbreak prompts for coding agents, promoted with Telegram channel and star-bait; not recommending a first test",
+  "khang99kl/ai-pentest": "Same promotional template as codex-jailbreak (Telegram DHSpojia); offensive tooling with no safe first test",
+  "whstudio123/ChipCell": "Transmits LTE radio signals; first test requires an RF-shielded lab, not suitable for readers",
+  "pingdotgg/t3os": "Author-labelled early alpha that replaces a machine's OS; risky first test",
+  "qybaihe/skyphone": "Reuses the user's ChatGPT login and controls a phone over ADB; risky first test",
+  "LEXUGE/robotic": "README removed; description is about blocking a vendor's networks; no software to test",
+  "thom-heinrich/piratecontextprotocol": "Protocol that performs writes over GET links for agents; risky first test",
+  "binkljinokef/dsh-purge": "Same promotional template as codex-jailbreak (Telegram DHSpojia); strips safety rules from agent prompts; not recommending a first test"
 }
